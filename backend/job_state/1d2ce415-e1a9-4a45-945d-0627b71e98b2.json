@@ -1,0 +1,212 @@
+{
+  "job_id": "1d2ce415-e1a9-4a45-945d-0627b71e98b2",
+  "url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg=",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg="
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//a[contains(@class,\"font16\") and contains(@class,\"fw500\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Coordinates",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "coordinates_url",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Address",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "clipboard",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 8,
+  "items_scraped": 20,
+  "visited_urls": [
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term=",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-2",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-3",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-4",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-5",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-6",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-7"
+  ],
+  "data": [
+    {
+      "Name": null,
+      "Phone Number": "07041589655",
+      "Coordinates": "19.2891066,72.855715",
+      "Address": "E-302 Bharti Park C D E Chs Ltd, Near Momai School, Mira Road East, Thane-401107, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Adobe-Bliss-Near-Momai-School-Mira-Road-East/022PXX22-XX22-240203121014-P9H5_BZDET?ncatid=10192623&area=&search=Real-Estate-Agents&mncatname=Real%20Estate%20Agents"
+    },
+    {
+      "Name": "Parva Real Estate",
+      "Phone Number": "07405533054",
+      "Coordinates": "",
+      "Address": "Flat No 102, A/7, Shruti Garden Co Operative Society, Near Shani Mandir, Manorama Nagar-Thane West, Thane-400607, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Parva-Real-Estate-Near-Shani-Mandir-Manorama-Nagar-Thane-West/022PXX22-XX22-190131144528-D2N3_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "08123232547",
+      "Coordinates": "19.2407717,72.9758646",
+      "Address": "FLAT 404, Building No. 1, Highland Park, Near Dmart, Kolshet Road, Kolshet-Thane West, Thane-400607, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Arrow-Realty-Near-Dmart-Kolshet-Thane-West/022PXX22-XX22-221209160411-D8A9_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "09606259307",
+      "Coordinates": "",
+      "Address": "Office No 2, 1st Floor, Near Teen Petrol Pump, Dharmveer Market, Naupada-Thane West, Thane-400602, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Siddhivinayak-Properties-Near-Teen-Petrol-Pump-Naupada-Thane-West/022PXX22-XX22-230311181738-F3X8_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "08197035352",
+      "Coordinates": "18.9560276,72.8226275",
+      "Address": "Building No 138, Sicka Nagar, Opposite Fadkewadi Ganesh Mandir, V P Road, Charni Road, Mumbai-400004, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Kinjal-Estate-Opposite-Fadkewadi-Ganesh-Mandir-Charni-Road/022PXX22-XX22-090817162226-L5C1_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "08401153272",
+      "Coordinates": "19.0645182,72.8940106",
+      "Address": "Sahakar Nagar, Shop No. 3, Ground Floor, Near Tilak Nagar Railway Station, Shell Colony Road, Shell Colony-Sahakar Nagar-Chembur East, Mumbai-400071, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Rajesh-Real-Estate-Agency-Property-Consultant-Near-Tilak-Nagar-Railway-Station-Shell-Colony-Sahakar-Nagar-Chembur-East/022PXX22-XX22-141202155741-B3C4_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "09845213993",
+      "Coordinates": "19.1175937,72.8839039",
+      "Address": "B18 A, Hind Saurashtra Industrial Estate, Near Marol Naka Metro Station, Marol Metro Station, Marol Naka-Andheri East, Mumbai-400059, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Agarwal-Property-Consultants-Near-Marol-Naka-Metro-Station-Marol-Naka-Andheri-East/022PXX22-XX22-111216160509-E5M3_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "09972240398",
+      "Coordinates": "19.2805969,73.1002628",
+      "Address": "Dharam Square Building No E1 Gala No 101, Near, Mumbai Nashik Highway, Bhiwandi City, Bhiwandi-421302, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Bhiwandi/Shah-Realtors-Near-Bhiwandi-City/022PXX22-XX22-181206132221-C8B6_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": "Ashish Home",
+      "Phone Number": "08401145337",
+      "Coordinates": "19.2089981,73.1373037",
+      "Address": "Balaji Hight, Nandevli, Talawa Road, Kalyan East, Kalyan-421306, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Kalyan/Ashish-Home-Nandevli-Kalyan-East/022PXX22-XX22-251210131328-W4V6_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "08904948865",
+      "Coordinates": "19.073395789599,72.996000991834",
+      "Address": "Building No 53, SS-TYPE, Near By Abbott Hotel, Sector 02, Vashi, Navi Mumbai-400703, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Mhrealty-Near-By-Abbott-Hotel-Vashi/022PXX22-XX22-220704194028-L5K7_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": "Dashmesh Kirpa Estate Agency",
+      "Phone Number": "09845205976",
+      "Coordinates": "",
+      "Address": "Flat, Bo - F 2, 62 and 63, Refinery View Co Operative Housing Society, Near Ashish Cinema, Mahul Road, Chembur East, Mumbai-400074, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Dashmesh-Kirpa-Estate-Agency-Near-Ashish-Cinema-Chembur-East/022PXX22-XX22-110311151315-K9S4_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "07411842927",
+      "Coordinates": "19.071358,73.1022067",
+      "Address": "Shop No.2, Plot No. 1, Aasawari Gruhasankul, Gate No 2, Opposite Arihant Amodini Building, Sector No 27, Main Road, Taloja Phase 2, Navi Mumbai-410208, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Seva-Realtors-Opposite-Arihant-Amodini-Building-Sector-No-27-Taloja-Phase-2/022PXX22-XX22-250331133002-G6Y8_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": "Jaykara Enterprise",
+      "Phone Number": "08401255965",
+      "Coordinates": "19.2999304,72.8480048",
+      "Address": "Mohan Shankar Kutir, Fatak Road, Jp Thakur Marg, Bhayandar West, Thane-401101, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Jaykara-Enterprise-Fatak-Road-Bhayandar-West/022PXX22-XX22-231005141016-F9S4_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": "Challenger Properties\n4.3\n23 Ratings\nAndheri West",
+      "Phone Number": "08460459870",
+      "Coordinates": "19.1484698,72.8323318",
+      "Address": "Shop No 37, 2nd Floor, Om Heera Panna Mall, Behind Shreeji Hotel, Off Link Road, Andheri West, Mumbai-400053, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Challenger-Properties-Behind-Shreeji-Hotel-Andheri-West/022PXX22-XX22-140915182711-D3Z2_BZDET"
+    },
+    {
+      "Name": "Buy Any Property\n4.8\n43 Ratings\nMulund West",
+      "Phone Number": "07795694279",
+      "Coordinates": "19.1678528,72.9464182",
+      "Address": "Shop No 03, New Shanti Bana CHS, Near Ratna Supermarket, Madan Mohan Malviya Road, Mulund West, Mumbai-400080, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Buy-Any-Property-Near-Ratna-Supermarket-Mulund-West/022PXX22-XX22-250702162704-J1U9_BZDET"
+    },
+    {
+      "Name": "Mukhi Estate Consultant\n3.6\n34 Ratings\nBorivali East",
+      "Phone Number": "09845212071",
+      "Coordinates": "19.22305858,72.86185569",
+      "Address": "Room No 11, Anni Dmello Chawl, Rai Dongari, Carter Road No 5, Dattpada Road, Borivali East, Mumbai-400066, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Mukhi-Estate-Consultant-Rai-Dongari-Borivali-East/022PXX22-XX22-111017085801-I4Z9_BZDET"
+    },
+    {
+      "Name": "Vijay Real Estate\n4.3\n36 Ratings\nMulund West",
+      "Phone Number": "08460248532",
+      "Coordinates": "19.1789259,72.9592615",
+      "Address": "Office No.124/136, Mulund Colony, Near Hindustan Police Station Hindustan Chowk, Guru Govindh Sigh Marg, Mulund West, Mumbai-400082, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Vijay-Real-Estate-Near-Hindustan-Police-Station-Hindustan-Chowk-Mulund-West/022PXX22-XX22-150703121419-Z3C1_BZDET"
+    },
+    {
+      "Name": "Misha Developers\n5\n36 Ratings\nCbd Belapur",
+      "Phone Number": "08147178986",
+      "Coordinates": "19.0093141,73.0299096",
+      "Address": "Mayuresh Planet, Square, 7th, Sector 15, Cbd Belapur, Navi Mumbai-400614, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Misha-Developers-Cbd-Belapur/022PXX22-XX22-250219220635-F4C8_BZDET"
+    },
+    {
+      "Name": "Millions Acre\n4.9\n227 Ratings\nMira Road East",
+      "Phone Number": "08904956725",
+      "Coordinates": "19.283277005007,72.863028977696",
+      "Address": "A10/201, Vallabh Shanti Nagar, Shanti Nagar, Sector 5, Mira Road East, Thane-401107, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Thane/Millions-Acre-Shanti-Nagar-Mira-Road-East/022PXX22-XX22-250122121529-J2S7_BZDET"
+    },
+    {
+      "Name": "Venkatayya Kontham\n4.2\n13 Ratings\nJuhu",
+      "Phone Number": "09845265403",
+      "Coordinates": "19.115019,72.827797",
+      "Address": "Juhu Taj Building, Near HSBC Bank, 10th Road, Juhu, Mumbai-400049, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Venkatayya-Kontham-Near-Hsbc-Bank-Juhu/022PXX22-XX22-141030180150-S9U3_BZDET"
+    }
+  ],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term="
+  },
+  "container_selector": "li.jsx-572066ef544f9e54",
+  "link_selector": "a",
+  "status": "completed",
+  "started_at": 1772008534.4400933,
+  "updated_at": 1772008981.9836032,
+  "error": null
+}

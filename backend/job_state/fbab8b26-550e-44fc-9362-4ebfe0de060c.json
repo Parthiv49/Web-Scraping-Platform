@@ -1,0 +1,91 @@
+{
+  "job_id": "fbab8b26-550e-44fc-9362-4ebfe0de060c",
+  "url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+    },
+    {
+      "name": "Rating",
+      "selector": "//li[contains(@class,\"resultbox_totalrate\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+    },
+    {
+      "name": "Reviews",
+      "selector": "//li[contains(@class,\"resultbox_countrate\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//a[contains(@class,\"font16\") and contains(@class,\"fw500\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Surat/Pushpraj-Dugar-Jain-Near-Shyam-Mandir-Vesu/0261PX261-X261-180527121907-F2B2_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real%20Estate%20Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "name": "Address",
+      "selector": "//address[contains(@class,\"vendorinfo_address\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Surat/Pushpraj-Dugar-Jain-Near-Shyam-Mandir-Vesu/0261PX261-X261-180527121907-F2B2_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real%20Estate%20Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 2,
+  "items_scraped": 2,
+  "visited_urls": [
+    "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+  ],
+  "data": [
+    {
+      "Name": "Gokul Property Consultant",
+      "Rating": null,
+      "Reviews": null,
+      "Phone Number": "1063423715",
+      "Address": "Shop No. B-3, Vidhata Apartment, Shilpa Park Society, Opposite Rang Avdhut Society, Ishwarkrupa Road, LH Road, Varachha Road, Surat-395006, Gujarat",
+      "Source URL": "https://www.justdial.com/Surat/Gokul-Property-Consultant-Opposite-Rang-Avdhut-Society-Varachha-Road/0261PX261-X261-170605233510-D6K5_BZDET?ncatid=10192623&area=&search=Real-Estate-Agents&mncatname=Real%20Estate%20Agents"
+    },
+    {
+      "Name": "Reni Property Broker Dd Sports Club Circle New Katargam Katargam",
+      "Rating": null,
+      "Reviews": null,
+      "Phone Number": null,
+      "Address": "E-204, Nilkanth Sky, DD Sports Club Circle, New Katargam, Near Rivanta Varni, Variyav, Katargam, Surat-395004, Gujarat",
+      "Source URL": "https://www.justdial.com/Surat/Reni-Property-Broker-Dd-Sports-Club-Circle-New-Katargam-Katargam/0261PX261-X261-191011155031-V8Q4_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    }
+  ],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+  },
+  "container_selector": "li.jsx-35967572e9994361.anchor",
+  "link_selector": "a",
+  "status": "stopped",
+  "started_at": 1772105236.4989827,
+  "updated_at": 1772105300.8404925,
+  "error": null
+}

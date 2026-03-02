@@ -1,0 +1,205 @@
+{
+  "job_id": "36baed31-373c-4181-a614-37836cfe741f",
+  "url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg=",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg="
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//a[contains(@class,\"font16\") and contains(@class,\"fw500\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Coordinates",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "coordinates_url",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Address",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "clipboard",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 2,
+  "items_scraped": 20,
+  "visited_urls": [
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term="
+  ],
+  "data": [
+    {
+      "Name": null,
+      "Phone Number": "09972209358",
+      "Coordinates": "19.252792222222,73.136718611111",
+      "Address": "Shop No 1, Sai Vatika Apartment, Near Khadakpada Circle, Betulkar Para Road, Kalyan West, Kalyan-421301, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Kalyan/Dream-Home-Near-Khadakpada-Circle-Kalyan-West/022PXX22-XX22-180507123924-E3T4_BZDET?ncatid=10192623&area=&search=Real-Estate-Agents&mncatname=Real%20Estate%20Agents"
+    },
+    {
+      "Name": null,
+      "Phone Number": "08460553128",
+      "Coordinates": "",
+      "Address": "Office No B-602, Executive Space, Rustomjee Central Park, Opposite Kanakia Wall Street, Andheri Kurla Road, Andheri East, Mumbai-400093, Maharashtra Get Directions Copy",
+      "Source URL": "https://www.justdial.com/Mumbai/Vibha-Consultancy-Opposite-Kanakia-Wall-Street-Andheri-East/022PXX22-XX22-240916191200-K3T3_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": "08460243372",
+      "Coordinates": "",
+      "Source URL": "https://www.justdial.com/Mumbai/Star-Properties-Near-Welcome-Hotel-Powai/022PXX22-XX22-141016190003-M1X2_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Citi-Limit-Estate-Consultant-Near-Telephone-Exchange-Andheri-East/022PXX22-XX22-090901175942-I6L3_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Thane/Shankeshwar-Properties-Near-Gcc-Club-Mira-Road-East/022PXX22-XX22-171211120850-Z8R5_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Shaurya-Property-Near-Ramshet-Thakur-International-Spots-Complex-Ulwe/022PXX22-XX22-190121165635-K5I6_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Arise-Real-Estate-7-Banglow-Varsova-Metro-Station-Near-Police-Quarter-Andheri-West/022PXX22-XX22-130410180915-Q8Q6_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/G-G-Realtors-Next-To-Vijay-Sales-Goregaon-West/022PXX22-XX22-120317180139-W3X4_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Palghar/Nilkanth-Properties-Near-Five-Wickets-Nalasopara-East/022PXX22-XX22-190629162949-F7J8_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real Estate Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Misha-Developers-Cbd-Belapur/022PXX22-XX22-250219220635-F4C8_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Thane/Property-Hub-Behind-Deepak-Hospital-Mira-Road-East/022PXX22-XX22-170830181156-J8R3_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": "A. H. Enterprises Real Estate Consultants",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Palghar/A-H-Enterprises-Real-Estate-Consultants-Opp-Galaxy-Hotel-Nalasopara-West/022PXX22-XX22-220311173919-H9Y6_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": null,
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Navi-Mumbai/Prime-Property-Consultant-Near-Moraj-Residency-Sanpada-Sector-1/022PXX22-XX22-090421173227-C7L7_BZDET?trkid=&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "Name": "Jay Mahakali Estate Agency\n4.2\n118 Ratings\nGhatkopar West",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Jay-Mahakali-Estate-Agency-Near-Ganesh-Temple-Ghatkopar-West/022PXX22-XX22-120208024712-Q2P1_BZDET"
+    },
+    {
+      "Name": "Happy Home Real Estate Agency\n3.9\n73 Ratings\nDombivli East",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Thane/Happy-Home-Real-Estate-Agency-Near-Dawadi-Gaon-Dombivli-East/022PXX22-XX22-190109125547-A1D4_BZDET"
+    },
+    {
+      "Name": "Shaka Estate Agent and Civil Contractor\n4.5\n12 Ratings\nGoregaon East",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Shaka-Estate-Agent-and-Civil-Contractor-Opp-Upkar-Hotel-Goregaon-East/022PXX22-XX22-150805100551-C6D5_BZDET"
+    },
+    {
+      "Name": "Taj Realty\n4.2\n16 Ratings\nNagpada-Mumbai Central",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Taj-Realty-Near-American-Express-Bakery-Nagpada-Mumbai-Central/022PXX22-XX22-220526114944-Z7N6_BZDET"
+    },
+    {
+      "Name": "Millions Acre\n4.9\n227 Ratings\nMira Road East",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Thane/Millions-Acre-Shanti-Nagar-Mira-Road-East/022PXX22-XX22-250122121529-J2S7_BZDET"
+    },
+    {
+      "Name": "Harshada Estate Agency\n4.3\n37 Ratings\nJogeshwari East",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Mumbai/Harshada-Estate-Agency-Behind-Sbi-Atm-Centre-Majas-Wadi-Jogeshwari-East/022PXX22-XX22-120428154941-S5B7_BZDET"
+    },
+    {
+      "Name": "Pronex Realty\n5\n3 Ratings\nMira Road East",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null,
+      "Source URL": "https://www.justdial.com/Thane/Pronex-Realty-Near-Jp-Infra-Mira-Road-East/022PXX22-XX22-240620101123-H8G9_BZDET"
+    }
+  ],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term="
+  },
+  "container_selector": "li.jsx-572066ef544f9e54",
+  "link_selector": "a",
+  "status": "running",
+  "started_at": 1772009491.4621398,
+  "updated_at": 1772009876.5180953,
+  "error": null
+}

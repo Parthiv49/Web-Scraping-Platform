@@ -1,0 +1,45 @@
+{
+  "job_id": "72493617-3b87-4d78-953e-c66f074998a8",
+  "url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//div[contains(@class,\"button_flare\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Surat/Reni-Property-Broker-Dd-Sports-Club-Circle-New-Katargam-Katargam/0261PX261-X261-191011155031-V8Q4_BZDET?cat_b2b_flag=0&searchfrom=lst&bd=1&mncatname=Real%20Estate%20Agents&ncatid=10192623&ftterm=&csell=&oncatid=10192623&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 1,
+  "items_scraped": 0,
+  "visited_urls": [],
+  "data": [],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Surat/Real-Estate-Agents/nct-10192623?trkid=35165-remotecity&term=re&cbflg=3"
+  },
+  "container_selector": "li.jsx-35967572e9994361.anchor",
+  "link_selector": "a",
+  "status": "running",
+  "started_at": 1772107039.1304092,
+  "updated_at": 1772107079.723791,
+  "error": null
+}

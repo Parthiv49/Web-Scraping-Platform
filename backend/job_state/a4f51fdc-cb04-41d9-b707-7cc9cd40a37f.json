@@ -1,0 +1,667 @@
+{
+  "job_id": "a4f51fdc-cb04-41d9-b707-7cc9cd40a37f",
+  "url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg=",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg="
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//a[contains(@class,\"font16\") and contains(@class,\"fw500\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Coordinates",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "coordinates_url",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Address",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "clipboard",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Sitaram-Properties-Near-St-Xaviers-High-School-Massacha-Pada-Road-Mira-Road-East/022PXX22-XX22-230311101400-Q3A8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 3,
+  "items_scraped": 100,
+  "visited_urls": [
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term=",
+    "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623/page-2"
+  ],
+  "data": [
+    {
+      "Name": null,
+      "Phone Number": "09845435855",
+      "Coordinates": "19.0530853,73.0712056",
+      "Address": ""
+    },
+    {
+      "Name": "Ambika Homes",
+      "Phone Number": "07405022282",
+      "Coordinates": "19.1081164,73.0066722",
+      "Address": ""
+    },
+    {
+      "Name": "+ 6 More",
+      "Phone Number": "Estate Agents For Industrial Spaces",
+      "Coordinates": "19.2362787,73.1275184",
+      "Address": ""
+    },
+    {
+      "Name": "+ 16 More",
+      "Phone Number": "09972272795",
+      "Coordinates": "19.24327,73.1408102",
+      "Address": ""
+    },
+    {
+      "Name": "Jain Real Estate",
+      "Phone Number": "09845425926",
+      "Coordinates": "19.236475,73.123744444444",
+      "Address": ""
+    },
+    {
+      "Name": "+ 3 More",
+      "Phone Number": "Real Estate Agents For Freehold Property",
+      "Coordinates": "19.252792222222,73.136718611111",
+      "Address": ""
+    },
+    {
+      "Name": "+ 3 More",
+      "Phone Number": "09054326248",
+      "Coordinates": "19.119835,72.850131",
+      "Address": ""
+    },
+    {
+      "Name": "+ 1 More",
+      "Phone Number": "08460207295",
+      "Coordinates": "19.0155491,73.0388384",
+      "Address": ""
+    },
+    {
+      "Name": "+ 50 More",
+      "Phone Number": "09845265663",
+      "Coordinates": "19.0695768,73.0779888",
+      "Address": ""
+    },
+    {
+      "Name": "Trust Brick Realty",
+      "Phone Number": "07041632173",
+      "Coordinates": "19.065948779033,73.010147154415",
+      "Address": ""
+    },
+    {
+      "Name": "+ 24 More",
+      "Phone Number": "07041522049",
+      "Coordinates": "19.0099685,73.1120282",
+      "Address": ""
+    },
+    {
+      "Name": "+ 26 More",
+      "Phone Number": "06366413611",
+      "Coordinates": "19.2216529,73.1031749",
+      "Address": ""
+    },
+    {
+      "Name": "+ 48 More",
+      "Phone Number": "Agribusiness Land Agents",
+      "Coordinates": "19.1705195,73.2365427",
+      "Address": ""
+    },
+    {
+      "Name": "A.M Real Estate\n4.3\n19 Ratings\nKhar West",
+      "Phone Number": "08460240417",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Hrv Estate\n4.1\n152 Ratings\nVashi",
+      "Phone Number": "ATM Kiosk Lease Specialists",
+      "Coordinates": "19.083086605456,73.006872118273",
+      "Address": ""
+    },
+    {
+      "Name": "Prithvi Realty\n4.3\n15 Ratings\nHiranandani Estate-Thane West",
+      "Phone Number": "Estate Agents For Commercial Space On Lease",
+      "Coordinates": "19.2468041,72.9804729",
+      "Address": ""
+    },
+    {
+      "Name": "Drishti Enterprises\n4.6\n11 Ratings\nNew Panvel",
+      "Phone Number": "08460246158",
+      "Coordinates": "18.9968987,73.1253495",
+      "Address": ""
+    },
+    {
+      "Name": "Om Estate Consultancy\n3.8\n21 Ratings\nKalwa Naka-kalwa",
+      "Phone Number": "09972430389",
+      "Coordinates": "19.193482,72.9918571",
+      "Address": ""
+    },
+    {
+      "Name": "Shah Realtors\n4\n46 Ratings\nBhiwandi City",
+      "Phone Number": "RCC Warehouse",
+      "Coordinates": "19.2805969,73.1002628",
+      "Address": ""
+    },
+    {
+      "Name": "Millions Acre\n4.9\n227 Ratings\nMira Road East",
+      "Phone Number": "08904956725",
+      "Coordinates": "19.283277005007,72.863028977696",
+      "Address": ""
+    },
+    {
+      "Name": "The Aman Properties\n5\n2 Ratings\nJogeshwari West",
+      "Phone Number": "09845217026",
+      "Coordinates": "19.147108333333,72.842888888889",
+      "Address": ""
+    },
+    {
+      "Name": "Golden Key Properties\n5\n20 Ratings\nMira Road East",
+      "Phone Number": "08401799484",
+      "Coordinates": "19.3010737,72.8742057",
+      "Address": ""
+    },
+    {
+      "Name": "Al Mantasha Construction\n4.5\n121 Ratings\nMumbra",
+      "Phone Number": "09972361877",
+      "Coordinates": "19.1593419,73.0297389",
+      "Address": ""
+    },
+    {
+      "Name": "+ 14 More",
+      "Phone Number": "07405351671",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Sai Siddhi Enterprises",
+      "Phone Number": "09036637267",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 6 More",
+      "Phone Number": "09845438619",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Shree Swami Samarth Estate Agency",
+      "Phone Number": "Agribusiness Land Agents",
+      "Coordinates": "19.021973,72.8413377",
+      "Address": ""
+    },
+    {
+      "Name": "Pruthvi Associates",
+      "Phone Number": "Agribusiness Land Agents",
+      "Coordinates": "19.094167,72.8495",
+      "Address": ""
+    },
+    {
+      "Name": "Meraki Habitats LLP",
+      "Phone Number": "07411791205",
+      "Coordinates": "19.0481414,72.9075609",
+      "Address": ""
+    },
+    {
+      "Name": "Shree Vastu Property Consultant",
+      "Phone Number": "08401794852",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 58 More",
+      "Phone Number": "07405568469",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Aaradhya Enterprises",
+      "Phone Number": "08147424293",
+      "Coordinates": "19.2426656,73.1407496",
+      "Address": ""
+    },
+    {
+      "Name": "+ 2 More",
+      "Phone Number": "07022416084",
+      "Coordinates": "19.2411578,73.0135301",
+      "Address": ""
+    },
+    {
+      "Name": "+ 85 More",
+      "Phone Number": "09972239974",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 6 More",
+      "Phone Number": "09845159050",
+      "Coordinates": "19.062894444444,73.003769444444",
+      "Address": ""
+    },
+    {
+      "Name": "+ 119 More",
+      "Phone Number": "08296643918",
+      "Coordinates": "19.7861408,72.7821449",
+      "Address": ""
+    },
+    {
+      "Name": "Ar Razzaq International",
+      "Phone Number": "08460212538",
+      "Coordinates": "19.0774114,72.880225",
+      "Address": ""
+    },
+    {
+      "Name": "+ 3 More",
+      "Phone Number": "Agribusiness Land Agents",
+      "Coordinates": "19.2349622,72.8443575",
+      "Address": ""
+    },
+    {
+      "Name": "+ 13 More",
+      "Phone Number": "08904224994",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 3 More",
+      "Phone Number": "07411553255",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 8 More",
+      "Phone Number": "08147205884",
+      "Coordinates": "19.4291433,72.8099909",
+      "Address": ""
+    },
+    {
+      "Name": "Sovereign Properties",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.0563275,72.8523239",
+      "Address": ""
+    },
+    {
+      "Name": "M G Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.985138888889,73.093297222222",
+      "Address": ""
+    },
+    {
+      "Name": "Gaurav Enterprises",
+      "Phone Number": null,
+      "Coordinates": "18.960517861111,73.033935527778",
+      "Address": ""
+    },
+    {
+      "Name": "Lotus Home Realty",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.997741666667,73.127155555556",
+      "Address": ""
+    },
+    {
+      "Name": "Acme Stays Pvt Ltd",
+      "Phone Number": "09972568692",
+      "Coordinates": "19.230466,72.85287",
+      "Address": ""
+    },
+    {
+      "Name": "Property Guru",
+      "Phone Number": "09036656369",
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Gharobar Realty",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.024647222222,73.017972222222",
+      "Address": ""
+    },
+    {
+      "Name": "bricksandbricks.in",
+      "Phone Number": "09035174926",
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Patil Estate Agent",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.296111111111,72.819444444444",
+      "Address": ""
+    },
+    {
+      "Name": "Sadguru Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.2748179,72.8956135",
+      "Address": ""
+    },
+    {
+      "Name": "Shop available on rent",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Virtue Group",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.9631699,72.8157416",
+      "Address": ""
+    },
+    {
+      "Name": "Bharat Pawaskar Real Estate Agent",
+      "Phone Number": "08460418534",
+      "Coordinates": "19.0161938,72.8333114",
+      "Address": ""
+    },
+    {
+      "Name": "Lucky Homes",
+      "Phone Number": "09845242977",
+      "Coordinates": "19.166472067009,72.943923710773",
+      "Address": ""
+    },
+    {
+      "Name": "Jai Mataji Real Estate Agency",
+      "Phone Number": "09972849896",
+      "Coordinates": "19.243094444444,72.870469444444",
+      "Address": ""
+    },
+    {
+      "Name": "Gurusai Enterprises",
+      "Phone Number": "09980042103",
+      "Coordinates": "19.070179,72.837755",
+      "Address": ""
+    },
+    {
+      "Name": "Vibrant Properties",
+      "Phone Number": "09845163911",
+      "Coordinates": "19.133513888889,72.821755555556",
+      "Address": ""
+    },
+    {
+      "Name": "Flat And Flatmates",
+      "Phone Number": null,
+      "Coordinates": "19.1375461,72.8367337",
+      "Address": ""
+    },
+    {
+      "Name": "Radhey Realty & Advertising",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.958266666667,73.030675",
+      "Address": ""
+    },
+    {
+      "Name": "R C Real Estate Consultant",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.984627777778,73.132225",
+      "Address": ""
+    },
+    {
+      "Name": "Ashrafi Realty",
+      "Phone Number": "09035034075",
+      "Coordinates": "18.9642529,72.8311798",
+      "Address": ""
+    },
+    {
+      "Name": "Anupama Properties",
+      "Phone Number": "08460503426",
+      "Coordinates": "18.967026,73.0181642",
+      "Address": ""
+    },
+    {
+      "Name": "Soham Real Estate",
+      "Phone Number": "09724642644",
+      "Coordinates": "19.151696944444,72.998275555556",
+      "Address": ""
+    },
+    {
+      "Name": "Sweet Home Realty",
+      "Phone Number": "07801983826",
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Shree Sai Associate",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.003427777778,73.124686111111",
+      "Address": ""
+    },
+    {
+      "Name": "Makhija Sons",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "G.S. Consultants",
+      "Phone Number": "09035174926",
+      "Coordinates": "19.0560223,72.8519135",
+      "Address": ""
+    },
+    {
+      "Name": "Tabassum real estate consultant",
+      "Phone Number": "08971828609",
+      "Coordinates": "19.1691903,72.8808858",
+      "Address": ""
+    },
+    {
+      "Name": "Dream Home Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.970788888889,73.033080555556",
+      "Address": ""
+    },
+    {
+      "Name": "Milind Royal Real Estate",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.972633333333,73.015219444444",
+      "Address": ""
+    },
+    {
+      "Name": "Ameya Resorts And Estates Pvt Ltd",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.127025,72.845287",
+      "Address": ""
+    },
+    {
+      "Name": "Ansari Real Estate",
+      "Phone Number": "08460296001",
+      "Coordinates": "19.0323461,73.0678683",
+      "Address": ""
+    },
+    {
+      "Name": "J M D Real Estate",
+      "Phone Number": null,
+      "Coordinates": "18.966994444444,73.033847222222",
+      "Address": ""
+    },
+    {
+      "Name": "Sai Enterprises",
+      "Phone Number": "09980783375",
+      "Coordinates": "19.205859,72.86612",
+      "Address": ""
+    },
+    {
+      "Name": "S.p. property consultants",
+      "Phone Number": "08460247323",
+      "Coordinates": "19.0311984,72.8967789",
+      "Address": ""
+    },
+    {
+      "Name": "Siddhivinayak Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.9859869,73.0942588",
+      "Address": ""
+    },
+    {
+      "Name": "Sharda Realtors",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.966236111111,73.034177777778",
+      "Address": ""
+    },
+    {
+      "Name": "Quick Home Shoppe",
+      "Phone Number": "08460250017",
+      "Coordinates": "19.2286877,72.8459168",
+      "Address": ""
+    },
+    {
+      "Name": "CHOUDHARY PIPES & FITTING",
+      "Phone Number": "07041565037",
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Vaishnavi Homes",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.9786248,73.0299721",
+      "Address": ""
+    },
+    {
+      "Name": "Suvidha Fundz",
+      "Phone Number": "08460247323",
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Mumbai Realty",
+      "Phone Number": "08460230042",
+      "Coordinates": "19.2132623,72.8492425",
+      "Address": ""
+    },
+    {
+      "Name": "Pooja estate agency",
+      "Phone Number": "Claim this business",
+      "Coordinates": "19.185578599722,72.8421838",
+      "Address": ""
+    },
+    {
+      "Name": "sahil samrat enterprises",
+      "Phone Number": null,
+      "Coordinates": null,
+      "Address": null
+    },
+    {
+      "Name": "Devalaya Real Estate",
+      "Phone Number": "09724876847",
+      "Coordinates": "19.156844,72.837331",
+      "Address": ""
+    },
+    {
+      "Name": "Bluesky Homes Realtors",
+      "Phone Number": "09845166860",
+      "Coordinates": "19.1377534,72.8493317",
+      "Address": ""
+    },
+    {
+      "Name": "Ratnesh Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.985533333333,73.130077777778",
+      "Address": ""
+    },
+    {
+      "Name": "Shree Sai Estate Consultant",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.96625,73.034161111111",
+      "Address": ""
+    },
+    {
+      "Name": "Shree Swami Enterprises",
+      "Phone Number": "Claim this business",
+      "Coordinates": "18.985675,73.119921",
+      "Address": ""
+    },
+    {
+      "Name": "KARMA REALTOR'S",
+      "Phone Number": "08401423628",
+      "Coordinates": "19.1763623,72.8582191",
+      "Address": ""
+    },
+    {
+      "Name": "Ambika Estate Agency",
+      "Phone Number": "09035174926",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "+ 7 More",
+      "Phone Number": "07041306572",
+      "Coordinates": "19.222702777778,72.966963888889",
+      "Address": ""
+    },
+    {
+      "Name": "+ 19 More",
+      "Phone Number": "07490805526",
+      "Coordinates": "19.252119,72.868195",
+      "Address": ""
+    },
+    {
+      "Name": "+ 20 More",
+      "Phone Number": "09845214427",
+      "Coordinates": "19.046582,73.072598",
+      "Address": ""
+    },
+    {
+      "Name": "+ 20 More",
+      "Phone Number": "Estate Agent For Agricultural Land",
+      "Coordinates": "19.060276881486,73.014742663769",
+      "Address": ""
+    },
+    {
+      "Name": "+ 23 More",
+      "Phone Number": "08123845317",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Diyan Property",
+      "Phone Number": null,
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "One Stop Home Solutions",
+      "Phone Number": "09845428095",
+      "Coordinates": "",
+      "Address": ""
+    },
+    {
+      "Name": "Karan Enterprises Real Estate",
+      "Phone Number": "08511682576",
+      "Coordinates": "19.2212015,73.1336212",
+      "Address": ""
+    }
+  ],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?term="
+  },
+  "container_selector": "section > div",
+  "link_selector": "a",
+  "status": "completed",
+  "started_at": 1772003175.0830884,
+  "updated_at": 1772003749.4437976,
+  "error": null
+}

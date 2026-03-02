@@ -1,0 +1,63 @@
+{
+  "job_id": "ecf5cdfa-6949-4af2-9ad2-2a74cc1b4e9a",
+  "url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg=",
+  "fields": [
+    {
+      "name": "Name",
+      "selector": "//span[contains(@class,\"resultbox_title_anchor\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 0,
+      "selection_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg="
+    },
+    {
+      "name": "Phone Number",
+      "selector": "//a[contains(@class,\"font16\") and contains(@class,\"fw500\")]",
+      "selector_type": "xpath",
+      "attribute": "text",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Aastha-Properties-New-English-School-Thane-West/022PXX22-XX22-210904170451-H9J8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Coordinates",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "coordinates_url",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Aastha-Properties-New-English-School-Thane-West/022PXX22-XX22-210904170451-H9J8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    },
+    {
+      "name": "Address",
+      "selector": "//button[contains(@class,\"address_action_btn\")]",
+      "selector_type": "xpath",
+      "attribute": "clipboard",
+      "is_list": false,
+      "depth": 1,
+      "selection_url": "https://www.justdial.com/Thane/Aastha-Properties-New-English-School-Thane-West/022PXX22-XX22-210904170451-H9J8_BZDET?trkid=265267-mumbai&term=&ncatid=10192623&area=&search=Real%20Estate%20Agents%20and%20Property%20Consultants%20in%20Mumbai&mncatname=Real%20Estate%20Agents&ftterm=&csell=&oncatid=10192623&abd_btn=Send%20Enquiry&abd_heading=Real%20Estate%20Agents&isOpenAbd=1&bd=1&cat_b2b_flag=0&searchfrom=lst&thumbnail="
+    }
+  ],
+  "max_items": 100,
+  "max_pages": 7,
+  "current_page": 1,
+  "items_scraped": 0,
+  "visited_urls": [],
+  "data": [],
+  "pagination_config": {
+    "base_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623",
+    "pattern_type": "url_pattern",
+    "url_template": null,
+    "param_name": null,
+    "next_button_selector": "link[rel='next']",
+    "first_page_offset": 1,
+    "detected_from_url": "https://www.justdial.com/Mumbai/Real-Estate-Agents/nct-10192623?trkid=265267-mumbai&term=&cbflg="
+  },
+  "container_selector": "li.jsx-35967572e9994361.anchor",
+  "link_selector": "a",
+  "status": "running",
+  "started_at": 1772087693.2458553,
+  "updated_at": 1772087720.8015873,
+  "error": null
+}
