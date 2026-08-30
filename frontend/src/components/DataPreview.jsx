@@ -70,10 +70,20 @@ function DataPreview({ previewData, fields }) {
     fieldNames.some(field => row[field] === null || row[field] === undefined || row[field] === "")
   );
 
+  // The backend sets a notice when the page itself never rendered (anti-bot stub,
+  // login wall). Blank cells then mean "blocked", not "bad selector", so show the
+  // real reason instead of sending the user off to fix selectors that are fine.
+  const notice = previewData.notice;
+
   return (
     <div className="data-preview">
       <div className="preview-header">
         <h3>Preview Results ({maxRows} items)</h3>
+        {notice && (
+          <div className="misalignment-warning">
+            ⚠️ <strong>Page did not load:</strong> {notice}
+          </div>
+        )}
         {maxRows > 0 && (
           <>
             {!previewData.isGrouped && fieldNames.some(f => previewData[f]?.sample_data?.length < maxRows * 0.7) && (
@@ -83,7 +93,7 @@ function DataPreview({ previewData, fields }) {
               </div>
             )}
 
-            {hasMissingInGrouped && (
+            {!notice && hasMissingInGrouped && (
               <div className="misalignment-warning">
                 ⚠️ <strong>Missing Values Detected:</strong> Some rows contain empty values. This
                 can make the table look mis‑aligned – verify your selectors or try drilling the

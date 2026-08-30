@@ -78,8 +78,7 @@ scraper/
 ├── pagination.py              # Pagination detection & handling
 ├── crawler.py                 # Deterministic replay crawler
 ├── engine.py                  # Main orchestration engine
-├── integration.py             # Existing codebase adapter
-└── main.py                    # Usage examples
+└── integration.py             # Existing codebase adapter
 ```
 
 ## 🚀 Quick Start
@@ -87,7 +86,7 @@ scraper/
 ### Simple List Scraping
 
 ```python
-from scraper import quick_scrape
+from services.multi_depth_scraper import quick_scrape
 
 results = await quick_scrape(
     url="https://example.com/products",
@@ -105,7 +104,7 @@ results = await quick_scrape(
 ### Interactive Recording Mode
 
 ```python
-from scraper import UniversalScrapingEngine
+from services.multi_depth_scraper import UniversalScrapingEngine
 
 engine = UniversalScrapingEngine(headless=False)
 
@@ -134,7 +133,7 @@ results = await engine.run_scraper(template, max_items=1000)
 ### Template-Based Mode
 
 ```python
-from scraper import NavigationTemplate, ExtractRule, PaginationConfig, PaginationType
+from services.multi_depth_scraper import NavigationTemplate, ExtractRule, PaginationConfig, PaginationType
 
 # Define template
 template = NavigationTemplate(
@@ -162,7 +161,7 @@ results = await engine.run_scraper(template)
 ### Backward Compatible
 
 ```python
-from scraper.integration import MultiDepthAdapter
+from services.multi_depth_scraper.integration import MultiDepthAdapter
 from models.scraping_models import ScrapingConfig
 
 # Use existing config
@@ -182,7 +181,7 @@ results = await adapter.scrape_multi_depth(
 ### Enable Multi-Depth Mode
 
 ```python
-from scraper.integration import enable_multi_depth_mode, add_multi_depth_fields
+from services.multi_depth_scraper.integration import enable_multi_depth_mode, add_multi_depth_fields
 
 # Enable on existing config
 config = enable_multi_depth_mode(existing_config)
@@ -203,7 +202,7 @@ add_multi_depth_fields(
 ### 1. Container Detection (NO AI)
 
 ```python
-from scraper import ContainerDetector
+from services.multi_depth_scraper import ContainerDetector
 
 detector = ContainerDetector()
 
@@ -228,7 +227,7 @@ container_info = await detector.detect_repeating_container(page, clicked_selecto
 ### 2. Template Building
 
 ```python
-from scraper import TemplateBuilder
+from services.multi_depth_scraper import TemplateBuilder
 
 builder = TemplateBuilder()
 
@@ -249,7 +248,7 @@ template = builder.build_template(
 ### 3. Deterministic Replay
 
 ```python
-from scraper import ReplayCrawler
+from services.multi_depth_scraper import ReplayCrawler
 
 crawler = ReplayCrawler(browser)
 
@@ -272,7 +271,7 @@ Automatically detects and handles:
 - ✅ SPA navigation
 
 ```python
-from scraper import PaginationDetector
+from services.multi_depth_scraper import PaginationDetector
 
 detector = PaginationDetector()
 
@@ -430,10 +429,10 @@ pagination_config = PaginationConfig(
 
 ```bash
 # Run examples
-python scraper/main.py
+python -c "from services.multi_depth_scraper import quick_scrape"
 
 # Test individual modules
-python -c "from scraper import ContainerDetector; print('✅ Import successful')"
+python -c "from services.multi_depth_scraper import ContainerDetector; print('✅ Import successful')"
 ```
 
 ## 📝 API Reference
@@ -487,7 +486,7 @@ Extracts data.
 ### With Existing Browser Manager
 
 ```python
-from scraper import UniversalScrapingEngine
+from services.multi_depth_scraper import UniversalScrapingEngine
 
 engine = UniversalScrapingEngine()
 engine.browser = existing_browser  # Use existing browser
@@ -496,7 +495,7 @@ engine.browser = existing_browser  # Use existing browser
 ### With Existing Models
 
 ```python
-from scraper.integration import MultiDepthAdapter
+from services.multi_depth_scraper.integration import MultiDepthAdapter
 
 adapter = MultiDepthAdapter()
 template = adapter.convert_config_to_template(existing_config)
@@ -505,7 +504,7 @@ template = adapter.convert_config_to_template(existing_config)
 ### With Existing API
 
 ```python
-from scraper.integration import integrate_with_existing_api
+from services.multi_depth_scraper.integration import integrate_with_existing_api
 
 results = await integrate_with_existing_api(
     scraping_config=config,

@@ -27,7 +27,9 @@ import re as _re
 # Must start with digit, contain a comma, and end with digit.
 COORDS_RE = _re.compile(r'^-?\d+\.\d+,\s*-?\d+\.\d+$')
 
-from services.browser_config import navigate_with_retry, apply_page_stealth, create_stealth_context
+from services.browser_config import (
+    navigate_with_retry, create_stealth_context, ScrapingSession,
+)
 from services.base_extractor import extract_value, extract_coords_from_url
 from services.scraping_utils import is_name_field_name, is_suspicious_name_value, reveal_phone, is_suspicious_phone_value
 
@@ -56,15 +58,22 @@ class MultiDepthPreviewService:
         main_pattern: Optional[Dict[str, str]] = None,
         detail_url: Optional[str] = None,
         storage_state: Optional[str] = None,
+        session: Optional[ScrapingSession] = None,
     ) -> Dict[str, Any]:
         """
         Preview data across multiple depth levels.
+
+        ``session`` lets the caller hand us a context that a site already trusts
+        (the attached Chrome's own profile).  Anti-bot sites serve an empty stub
+        to any context they have not seen before, so borrowing beats creating.
         """
-        context = None
-        try:
+        owns_session = session is None
+        if owns_session:
             context = await create_stealth_context(browser, storage_state=storage_state)
-            page = await context.new_page()
-            await apply_page_stealth(page)
+            session = ScrapingSession(browser, context, owns_browser=False,
+                                      owns_context=True, attached=False)
+        try:
+            page = await session.new_page()
 
             # ── Step 1: ALWAYS load the ROOT LIST PAGE first ──────────────────────
             # CRITICAL FIX: Never start from detail page context
@@ -79,6 +88,14 @@ class MultiDepthPreviewService:
             # Verify we're on the list page
             current_url = page.url
             logger.info(f"   ✓ Loaded list page: {current_url[:60]}")
+
+            # A "successful" navigation can still be an empty stub: anti-bot edges
+            # answer with HTTP 200 and a body like "<HTML></HTML>".  Extracting from
+            # that yields a table of blanks, which reads as a broken selector rather
+            # than as the block it actually is - so detect it and say so.
+            stub_error = await MultiDepthPreviewService._ensure_real_page(page, list_url)
+            if stub_error:
+                return {"items": [], "total_items": 0, "error": stub_error}
             
             # ── Step 1.5: DEEP HYDRATION for lazy-loaded content ──────────────────────
             # Only hibernate if needed, and do it faster
@@ -150,6 +167,11 @@ class MultiDepthPreviewService:
             # item_scoped_fields → must be extracted FROM each container element (relative query)
             # page_scoped_fields → extracted globally from the list page
             # This mirrors the real scrape loop exactly.
+
+            # Fields whose depth-0 selectors turned out to be detail-only; filled in
+            # below when we can tell.  Declared out here because the detail pass runs
+            # for list pages with and without discoverable item links.
+            fields_to_extract_from_detail = []
 
             if not item_links:
                 # No item links found — try to do per-container extraction using XPath selectors
@@ -364,10 +386,11 @@ class MultiDepthPreviewService:
                                     href = vl
                                     used_item_links.add(vl_norm)
                                     break
-                            if not href:
-                                href = valid_links[0]
-                                used_item_links.add(href.split("?")[0].rstrip("/").lower())
-                                
+                            # If every link here already belongs to an earlier row the
+                            # containers overlap.  Claiming one anyway would staple another
+                            # listing's phone and address onto this name, so leave the row
+                            # without a detail URL and let the list-page fields stand alone.
+
                         if not href:
                             try:
                                 # Fallback 1: Ancestor <a> tag
@@ -388,8 +411,13 @@ class MultiDepthPreviewService:
                             except Exception:
                                 pass
 
-                    # ── 1.5. LINK-BASED FALLBACK (if container didn't have a valid href or container missing) ──
-                    if not href and item_links and idx < len(item_links):
+                    # ── 1.5. LINK-BASED FALLBACK (only when this row has no container) ──
+                    # item_links is a page-wide list whose order need not line up with
+                    # the detected containers, so indexing into it for a row that DOES
+                    # have a container pairs that row's name with a different listing's
+                    # detail page.  Rows built purely from links are safe - they are the
+                    # same list, in the same order.
+                    if not href and not container_el and item_links and idx < len(item_links):
                         link_val = item_links[idx]
                         link_norm = link_val.split("?")[0].rstrip("/").lower()
                         if link_norm not in used_item_links:
@@ -494,139 +522,135 @@ class MultiDepthPreviewService:
 
                     results.append(item_data)
 
-                # ── 4. Extract detail page fields in PARALLEL (Superfast Mode) ──
-                # Identify rows that need detail extraction
-                detail_tasks = []
-                # Concurrency limit for detail page previews (set to 10)
-                semaphore = asyncio.Semaphore(10)
+            # ── 4. Extract detail page fields in PARALLEL (Superfast Mode) ──
+            # Identify rows that need detail extraction
+            detail_tasks = []
+            # Concurrency limit for detail page previews (set to 10)
+            semaphore = asyncio.Semaphore(10)
 
-                async def _scrape_detail_task(idx: int, item_rec: dict):
-                    async with semaphore:
-                        href = item_rec.get("_item_url")
-                        if not href or not (fields_to_extract_from_detail or depth_1_fields):
-                            return
+            async def _scrape_detail_task(idx: int, item_rec: dict):
+                async with semaphore:
+                    href = item_rec.get("_item_url")
+                    if not href or not (fields_to_extract_from_detail or depth_1_fields):
+                        return
 
-                        detail_url_full = href
-                        if detail_url_full.startswith("/"):
-                            parsed = urlparse(list_url)
-                            detail_url_full = f"{parsed.scheme}://{parsed.netloc}{detail_url_full}"
+                    detail_url_full = href
+                    if detail_url_full.startswith("/"):
+                        parsed = urlparse(list_url)
+                        detail_url_full = f"{parsed.scheme}://{parsed.netloc}{detail_url_full}"
                             
-                        logger.info(f"  → Item {idx+1}: Parallel navigation to {detail_url_full[:70]}...")
-                        # Use same context for preview to save startup time
-                        detail_page = await context.new_page()
-                        await apply_page_stealth(detail_page)
-                        try:
-                            # Faster navigation settings for preview
-                            # Try navigating to detail page with high timeout & 'commit' strategy for heavy sites
-                            detail_timeout = 60000 if "justdial" in detail_url_full.lower() else 45000
-                            wait_strategy = "commit" if "justdial" in detail_url_full.lower() else "domcontentloaded"
-                            await navigate_with_retry(detail_page, detail_url_full, wait_until=wait_strategy, timeout=detail_timeout)
-                            await asyncio.sleep(0.3)
-                            await MultiDepthPreviewService._close_popups(detail_page)
+                    logger.info(f"  → Item {idx+1}: Parallel navigation to {detail_url_full[:70]}...")
+                    # Use same context for preview to save startup time
+                    detail_page = await session.new_page()
+                    try:
+                        # Faster navigation settings for preview
+                        # Try navigating to detail page with high timeout & 'commit' strategy for heavy sites
+                        detail_timeout = 60000 if "justdial" in detail_url_full.lower() else 45000
+                        wait_strategy = "commit" if "justdial" in detail_url_full.lower() else "domcontentloaded"
+                        await navigate_with_retry(detail_page, detail_url_full, wait_until=wait_strategy, timeout=detail_timeout)
+                        await asyncio.sleep(0.3)
+                        await MultiDepthPreviewService._close_popups(detail_page)
                             
-                            logger.info(f"     🔄 Item {idx+1}: Hydrating...")
-                            await MultiDepthPreviewService._hydrate_lazy_content(detail_page, fast=True)
+                        logger.info(f"     🔄 Item {idx+1}: Hydrating...")
+                        await MultiDepthPreviewService._hydrate_lazy_content(detail_page, fast=True)
 
-                            # 4a. Detail fallback (for lists that failed extraction)
-                            if fields_to_extract_from_detail:
-                                detail_data_fallback = await MultiDepthPreviewService._extract_single_page(
-                                    detail_page, fields_to_extract_from_detail
-                                )
-                                for key, val in detail_data_fallback.items():
-                                    if val is not None:
-                                        item_rec[key] = val
+                        # 4a. Detail fallback (for lists that failed extraction)
+                        if fields_to_extract_from_detail:
+                            detail_data_fallback = await MultiDepthPreviewService._extract_single_page(
+                                detail_page, fields_to_extract_from_detail
+                            )
+                            for key, val in detail_data_fallback.items():
+                                if val is not None:
+                                    item_rec[key] = val
 
-                            # 4b. Explicit depth-1 fields
-                            if depth_1_fields:
-                                detail_data = await MultiDepthPreviewService._extract_single_page(
-                                    detail_page, depth_1_fields
-                                )
-                                logger.info(f"     📊 Item {idx+1} data: {detail_data}")
+                        # 4b. Explicit depth-1 fields
+                        if depth_1_fields:
+                            detail_data = await MultiDepthPreviewService._extract_single_page(
+                                detail_page, depth_1_fields
+                            )
+                            logger.info(f"     📊 Item {idx+1} data: {detail_data}")
 
-                                # ── SELF-HEALING: Check for suspicious static values ──
-                                for field in depth_1_fields:
-                                    fname = field.get("name", "")
-                                    val = detail_data.get(fname)
+                            # ── SELF-HEALING: Check for suspicious static values ──
+                            for field in depth_1_fields:
+                                fname = field.get("name", "")
+                                val = detail_data.get(fname)
                                     
-                                    is_suspicious = False
-                                    if isinstance(val, str):
-                                        val_str = val.strip()
-                                        if len(val_str) < 30 and len(val_str) > 2:
-                                            if "address" in fname.lower() and (len(val_str) < 15 or "," not in val_str):
-                                                is_suspicious = True
-                                            elif "phone" in fname.lower() and not any(c.isdigit() for c in val_str):
-                                                is_suspicious = True
+                                is_suspicious = False
+                                if isinstance(val, str):
+                                    val_str = val.strip()
+                                    if len(val_str) < 30 and len(val_str) > 2:
+                                        if "address" in fname.lower() and (len(val_str) < 15 or "," not in val_str):
+                                            is_suspicious = True
+                                        elif "phone" in fname.lower() and not any(c.isdigit() for c in val_str):
+                                            is_suspicious = True
                                     
-                                    if is_suspicious:
-                                        logger.info(f"     🔧 Item {idx+1}: Repairing suspicious '{fname}'...")
-                                        try:
-                                            repaired_val = await MultiDepthPreviewService._attempt_smart_repair(detail_page, field, val)
-                                            if repaired_val and repaired_val != val:
-                                                detail_data[fname] = repaired_val
-                                        except Exception:
-                                            pass
+                                if is_suspicious:
+                                    logger.info(f"     🔧 Item {idx+1}: Repairing suspicious '{fname}'...")
+                                    try:
+                                        repaired_val = await MultiDepthPreviewService._attempt_smart_repair(detail_page, field, val)
+                                        if repaired_val and repaired_val != val:
+                                            detail_data[fname] = repaired_val
+                                    except Exception:
+                                        pass
 
-                                for key, val in detail_data.items():
-                                    if val is not None and (not isinstance(val, str) or val.strip()):
-                                        item_rec[key] = val
+                            for key, val in detail_data.items():
+                                if val is not None and (not isinstance(val, str) or val.strip()):
+                                    item_rec[key] = val
 
-                                # ── DEEP NAME HEALING ──
-                                # If the name extracted so far is suspicious (obfuscated '022Pxx22...'),
-                                # attempt to heal it from the detail page (H1 is the most reliable).
-                                for fname in item_rec.keys():
-                                    if not is_name_field_name(fname):
-                                        continue
+                            # ── DEEP NAME HEALING ──
+                            # If the name extracted so far is suspicious (obfuscated '022Pxx22...'),
+                            # attempt to heal it from the detail page (H1 is the most reliable).
+                            for fname in item_rec.keys():
+                                if not is_name_field_name(fname):
+                                    continue
                                     
-                                    # If name is missing or looks like an ID/mask
-                                    current_val = item_rec.get(fname)
-                                    if not current_val or is_suspicious_name_value(str(current_val)):
-                                        logger.info(f"     🔧 Item {idx+1}: Attempting Deep Name Healing for '{fname}'...")
-                                        try:
-                                            # H1 is usually the clean business name; .jd-title/company-name are backups
-                                            healed_name = await detail_page.evaluate("""() => {
-                                                const h1 = document.querySelector('h1');
-                                                if (h1 && h1.innerText.trim().length > 2) return h1.innerText.trim();
-                                                const jdTitle = document.querySelector('.jd-title, .fn, .company-name, [class*="company_name"]');
-                                                if (jdTitle) return jdTitle.innerText.trim();
-                                                return null;
-                                            }""")
+                                # If name is missing or looks like an ID/mask
+                                current_val = item_rec.get(fname)
+                                if not current_val or is_suspicious_name_value(str(current_val)):
+                                    logger.info(f"     🔧 Item {idx+1}: Attempting Deep Name Healing for '{fname}'...")
+                                    try:
+                                        # H1 is usually the clean business name; .jd-title/company-name are backups
+                                        healed_name = await detail_page.evaluate("""() => {
+                                            const h1 = document.querySelector('h1');
+                                            if (h1 && h1.innerText.trim().length > 2) return h1.innerText.trim();
+                                            const jdTitle = document.querySelector('.jd-title, .fn, .company-name, [class*="company_name"]');
+                                            if (jdTitle) return jdTitle.innerText.trim();
+                                            return null;
+                                        }""")
                                             
-                                            if healed_name and not is_suspicious_name_value(healed_name):
-                                                # Strip common location noise often appended to Justdial titles
-                                                healed_name = re.sub(
-                                                    r'\s+(?:Near|Opp|Beside|Behind|Next To|Opposite|Ahead Of|Inside|At|In)\s+.*$', 
-                                                    '', healed_name, flags=re.IGNORECASE
-                                                ).strip()
-                                                # Also strip city names if stuck at the end
-                                                healed_name = re.sub(r'\s+(?:Mumbai|Thane|Navi Mumbai|Maharashtra|India)\s*$', '', healed_name, flags=re.IGNORECASE).strip()
+                                        if healed_name and not is_suspicious_name_value(healed_name):
+                                            # Strip common location noise often appended to Justdial titles
+                                            healed_name = re.sub(
+                                                r'\s+(?:Near|Opp|Beside|Behind|Next To|Opposite|Ahead Of|Inside|At|In)\s+.*$', 
+                                                '', healed_name, flags=re.IGNORECASE
+                                            ).strip()
+                                            # Also strip city names if stuck at the end
+                                            healed_name = re.sub(r'\s+(?:Mumbai|Thane|Navi Mumbai|Maharashtra|India)\s*$', '', healed_name, flags=re.IGNORECASE).strip()
                                                 
-                                                logger.info(f"     ✅ Healed Name: '{current_val}' → '{healed_name}'")
-                                                item_rec[fname] = healed_name
-                                            elif not current_val:
-                                                # If we still have nothing, try the URL slug (best-effort)
-                                                slug_name = MultiDepthPreviewService._name_from_url(detail_url_full)
-                                                if slug_name and not is_suspicious_name_value(slug_name):
-                                                    item_rec[fname] = slug_name
-                                        except Exception as heal_err:
-                                            logger.warning(f"     Deep healing failed: {heal_err}")
+                                            logger.info(f"     ✅ Healed Name: '{current_val}' → '{healed_name}'")
+                                            item_rec[fname] = healed_name
+                                        elif not current_val:
+                                            # If we still have nothing, try the URL slug (best-effort)
+                                            slug_name = MultiDepthPreviewService._name_from_url(detail_url_full)
+                                            if slug_name and not is_suspicious_name_value(slug_name):
+                                                item_rec[fname] = slug_name
+                                    except Exception as heal_err:
+                                        logger.warning(f"     Deep healing failed: {heal_err}")
 
-                                item_rec["_detail_url"] = detail_url_full
-                        except Exception as e:
-                            logger.error(f"     ❌ Item {idx+1} failed ({detail_url_full[:40]}): {e}")
-                            item_rec["_detail_error"] = str(e)
-                        finally:
-                            await detail_page.close()
+                            item_rec["_detail_url"] = detail_url_full
+                    except Exception as e:
+                        logger.error(f"     ❌ Item {idx+1} failed ({detail_url_full[:40]}): {e}")
+                        item_rec["_detail_error"] = str(e)
+                    finally:
+                        await detail_page.close()
 
-                # Start parallel tasks
-                for i, res_item in enumerate(results):
-                    detail_tasks.append(_scrape_detail_task(i, res_item))
+            # Start parallel tasks
+            for i, res_item in enumerate(results):
+                detail_tasks.append(_scrape_detail_task(i, res_item))
                 
-                if detail_tasks:
-                   logger.info(f"  ⚡ Launching {len(detail_tasks)} detail extraction tasks in parallel (limit 10)...")
-                   await asyncio.gather(*detail_tasks)
-
-            await context.close()
-            context = None
+            if detail_tasks:
+               logger.info(f"  ⚡ Launching {len(detail_tasks)} detail extraction tasks in parallel (limit 10)...")
+               await asyncio.gather(*detail_tasks)
 
             # ── CRITICAL: Ensure all field names are present in results ──────────────
             # This ensures the frontend shows empty columns for fields that weren't extracted
@@ -675,7 +699,11 @@ class MultiDepthPreviewService:
                     for k, v in result.items()
                     if not k.startswith("_")
                 )
-                if not has_valid_data and not depth_1_fields:
+                # Detail extraction has already run by this point, so a row that is
+                # still empty is empty for good - usually an ad or banner card the
+                # container detector picked up.  Showing it as a blank line just looks
+                # like the selectors are broken.
+                if not has_valid_data:
                     logger.debug(f"  Skipping empty result: {item_url[:50]}")
                     continue
 
@@ -718,16 +746,67 @@ class MultiDepthPreviewService:
 
         except Exception as e:
             logger.error(f"Multi-depth preview failed: {e}", exc_info=True)
-            if context:
-                try:
-                    await context.close()
-                except Exception:
-                    pass
             return {"items": [], "total_items": 0, "error": str(e)}
+        finally:
+            await MultiDepthPreviewService._release(session, owns_session)
 
     # ─────────────────────────────────────────────────────────────────────── #
     # Item link discovery                                                      #
     # ─────────────────────────────────────────────────────────────────────── #
+
+    @staticmethod
+    async def _release(session: ScrapingSession, owns_session: bool) -> None:
+        """Give back the browser resources, keeping the user's own context alive."""
+        try:
+            if owns_session:
+                await session.close()
+            else:
+                await session.close_pages()
+        except Exception:
+            pass
+
+    @staticmethod
+    async def _ensure_real_page(page: Page, url: str) -> Optional[str]:
+        """Turn an empty anti-bot stub into a real page, or explain why we can't.
+
+        Returns None once the page carries content, otherwise a message for the
+        user.  Recovery goes through the site's own client-side router, which is
+        how a visitor reaches the page and often the only path the edge serves.
+        """
+        from services.multi_element_picker import (
+            _is_stub_document, spa_route_push, recover_blocked_page,
+        )
+
+        try:
+            html = await page.content()
+        except Exception:
+            return None
+        if not _is_stub_document(html):
+            return None
+
+        parsed = urlparse(url)
+        origin = f"{parsed.scheme}://{parsed.netloc}/"
+        logger.warning("   ⚠️ List page came back empty (anti-bot stub), warming the session and retrying...")
+        if await recover_blocked_page(page, url, origin) is not None:
+            logger.info("   ✓ Recovered real content after warming the session")
+            return None
+
+        logger.warning("   ⚠️ Still empty, trying the site's own router...")
+        try:
+            await page.goto(origin, wait_until="domcontentloaded", timeout=45000)
+            await asyncio.sleep(2)
+        except Exception:
+            pass
+        recovered, reason = await spa_route_push(page, url, origin)
+        if recovered:
+            logger.info("   ✓ Recovered real content via in-app navigation")
+            return None
+
+        return reason or (
+            f"{parsed.netloc} kept returning an empty page even after warming the session — "
+            f"it is rate-limiting or challenging this browser. Open the page in the live view "
+            f"and let it finish loading, wait a minute, then preview again."
+        )
 
     @staticmethod
     async def _get_item_links(
@@ -1034,7 +1113,12 @@ class MultiDepthPreviewService:
                     if (parts.length !== segDepth) return false;
                     stats.depthMatch++;
                     
-                    const seg = parts[parts.length - 1].toLowerCase();
+                    // Keep both cases: the nct/suffix tests are case-insensitive, but the
+                    // ID fingerprint below classifies characters, so it needs the original
+                    // casing - lowercasing first turned every 'U' into an 'L' and made the
+                    // check reject every link on sites with upper-case IDs (JustDial).
+                    const segRaw = parts[parts.length - 1];
+                    const seg = segRaw.toLowerCase();
                     
                     // ── NCT Exclusion ──
                     // If example isn't an 'nct-' link (category), reject all 'nct-' links
@@ -1063,7 +1147,7 @@ class MultiDepthPreviewService:
                     // ID prefix check
                     if (idPrefix && idPrefix.length > 3) {
                         const exPat = idPrefix.split('').map(c => /[0-9]/.test(c) ? 'D' : /[A-Z]/.test(c) ? 'U' : /[a-z]/.test(c) ? 'L' : c).join('');
-                        const sgPat = seg.substring(0, idPrefix.length).split('').map(c => /[0-9]/.test(c) ? 'D' : /[A-Z]/.test(c) ? 'U' : /[a-z]/.test(c) ? 'L' : c).join('');
+                        const sgPat = segRaw.substring(0, idPrefix.length).split('').map(c => /[0-9]/.test(c) ? 'D' : /[A-Z]/.test(c) ? 'U' : /[a-z]/.test(c) ? 'L' : c).join('');
                         if (exPat !== sgPat) { stats.prefixFail++; return false; }
                     }
                     
@@ -1383,7 +1467,9 @@ class MultiDepthPreviewService:
 
                     # Fallback to the user's selector
                     if not val:
-                        el = await MultiDepthPreviewService._query_one(page, selector, selector_type)
+                        el = await MultiDepthPreviewService._query_picked(
+                            page, selector, selector_type, field
+                        )
                         if el:
                             val = await extract_value(page, el, attribute, name)
 
@@ -1849,6 +1935,35 @@ class MultiDepthPreviewService:
     # ─────────────────────────────────────────────────────────────────────── #
     # Selector helpers (CSS + XPath)                                           #
     # ─────────────────────────────────────────────────────────────────────── #
+
+    @staticmethod
+    async def _query_picked(page: Page, selector: str, selector_type: str, field: Dict[str, Any]):
+        """Resolve the element the user actually clicked, not just the first match.
+
+        The picker records where the clicked element sat among everything its
+        selector matches.  On a detail page a class-based selector routinely
+        matches several unrelated elements - a phone number and a category link
+        can share the same classes - so taking match zero silently extracts a
+        different value than the one previewed.
+
+        Only applies to page-scoped fields.  Item-scoped fields are extracted
+        inside their own container, where a page-wide index means nothing.
+        """
+        index = field.get("match_index")
+        if (
+            not isinstance(index, int)
+            or index <= 0
+            or field.get("container_scope") == "item"
+        ):
+            return await MultiDepthPreviewService._query_one(page, selector, selector_type)
+
+        elements = await MultiDepthPreviewService._query_all(page, selector, selector_type)
+        if not elements:
+            return None
+        if index < len(elements):
+            logger.info(f"     ↳ Using match #{index} of {len(elements)} (the element the user picked)")
+            return elements[index]
+        return elements[0]
 
     @staticmethod
     async def _query_one(page: Page, selector: str, selector_type: str = "css"):

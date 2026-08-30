@@ -12,7 +12,7 @@ playwright install chromium
 ### Example 1: Simplest Scraping (3 lines)
 
 ```python
-from scraper import quick_scrape
+from services.multi_depth_scraper import quick_scrape
 import asyncio
 
 results = asyncio.run(quick_scrape(
@@ -28,7 +28,7 @@ print(results)
 ### Example 2: Multi-Depth Scraping (List + Details)
 
 ```python
-from scraper import UniversalScrapingEngine, NavigationTemplate, ExtractRule
+from services.multi_depth_scraper import UniversalScrapingEngine, NavigationTemplate, ExtractRule
 import asyncio
 
 async def scrape():
@@ -64,7 +64,7 @@ results = asyncio.run(scrape())
 ### Example 3: With Pagination
 
 ```python
-from scraper import NavigationTemplate, PaginationConfig, PaginationType, ExtractRule
+from services.multi_depth_scraper import NavigationTemplate, PaginationConfig, PaginationType, ExtractRule
 import asyncio
 
 async def scrape_with_pagination():
@@ -83,7 +83,7 @@ async def scrape_with_pagination():
         ]
     )
     
-    from scraper import UniversalScrapingEngine
+    from services.multi_depth_scraper import UniversalScrapingEngine
     engine = UniversalScrapingEngine()
     results = await engine.run_scraper(template)
     await engine.close()
@@ -96,7 +96,7 @@ results = asyncio.run(scrape_with_pagination())
 ### Example 4: Recording User Navigation
 
 ```python
-from scraper import UniversalScrapingEngine
+from services.multi_depth_scraper import UniversalScrapingEngine
 import asyncio
 
 async def interactive_scrape():
@@ -141,7 +141,7 @@ results = asyncio.run(interactive_scrape())
 ### E-commerce Products
 
 ```python
-from scraper import NavigationTemplate, ExtractRule
+from services.multi_depth_scraper import NavigationTemplate, ExtractRule
 
 template = NavigationTemplate(
     start_url="https://store.com/products",
@@ -206,7 +206,7 @@ template = NavigationTemplate(
 ## Integration with Existing Code
 
 ```python
-from scraper.integration import MultiDepthAdapter
+from services.multi_depth_scraper.integration import MultiDepthAdapter
 from models.scraping_models import ScrapingConfig
 
 # Existing config
@@ -290,6 +290,4 @@ data = engine.export_results(results, format="dict")
 ## Next Steps
 
 - Read [README.md](README.md) for full documentation
-- Check [main.py](main.py) for more examples
-- Run tests: `python test.py`
 - Integrate with your existing code using [integration.py](integration.py)

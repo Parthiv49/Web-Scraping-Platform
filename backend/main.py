@@ -21,6 +21,15 @@ if sys.platform == 'win32':
     # SelectorEventLoop does not support subprocesses which causes NotImplementedError
     asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
+    # Console output uses emoji throughout. An interactive Windows console handles
+    # that, but a redirected stdout (file, pipe, service, Docker) falls back to the
+    # cp1252 locale codec and raises UnicodeEncodeError mid-startup. Force UTF-8.
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, OSError):
+            pass
+
 import os
 import time
 import json
@@ -52,7 +61,6 @@ from services.child_element_detector import ChildElementDetector
 from services.user_preference_service import user_preference_service, get_user_preferences, update_user_preferences, set_quality_preference, set_strategy_preference
 # Import deep navigation modules (lazy loaded to avoid circular deps)
 # These are imported within functions as needed
-from ai import WebsiteClassifier, get_llm_client
 
 # Import routers
 from routers.deep_navigation import router as deep_nav_router
@@ -60,6 +68,7 @@ from routers.navigation import router as navigation_router
 from routers.deep_navigation_v2 import router as deep_nav_v2_router
 from routers.multi_depth_scraping import router as multi_depth_router
 from routers.workflow import router as workflow_router
+from routers.live_view import router as live_view_router
 
 # Import V2 services
 from services.preview_service_v2 import PreviewServiceV2
@@ -73,7 +82,6 @@ multi_picker = None
 export_manager = None
 lazy_load_handler = None
 content_loader = None  # Universal content loader
-classifier = None # AI Website Classifier
 crawl_engine = None # Multi-page Crawl Engine
 parallel_scraper = None # NEW: Super-fast parallel scraper
 auto_pagination = None # NEW: Auto pagination detector
@@ -187,7 +195,7 @@ async def cleanup_old_jobs():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global detector, scraper_engine, multi_picker, export_manager, lazy_load_handler, content_loader, classifier, crawl_engine, parallel_scraper, auto_pagination
+    global detector, scraper_engine, multi_picker, export_manager, lazy_load_handler, content_loader, crawl_engine, parallel_scraper, auto_pagination
     
     try:
         print("\nStarting server...")
@@ -218,7 +226,6 @@ async def lifespan(app: FastAPI):
         export_manager = ExportManager()
         lazy_load_handler = LazyLoadHandler()
         content_loader = UniversalContentLoader()
-        classifier = WebsiteClassifier(get_llm_client())
         crawl_engine = CrawlEngine()
         parallel_scraper = ParallelScraperEngine(max_concurrent_pages=10, max_retries=3)
         auto_pagination = AutoPaginationDetector()
@@ -230,7 +237,6 @@ async def lifespan(app: FastAPI):
         app.state.parallel_scraper = parallel_scraper
         app.state.auto_pagination = auto_pagination
         app.state.content_loader = content_loader
-        app.state.classifier = classifier
         
         # Placeholder for login state
         app.state.login_browser = None
@@ -290,6 +296,7 @@ app.include_router(navigation_router)
 app.include_router(deep_nav_v2_router)
 app.include_router(multi_depth_router)
 app.include_router(workflow_router)
+app.include_router(live_view_router)
 
 # ============ Models ============
 
@@ -418,6 +425,86 @@ async def root():
         "health": "/health",
         "version": "1.0.0"
     }
+
+# ============ Attached Chrome ============
+
+@app.get("/api/attach/status")
+async def attach_status():
+    """Report whether a debuggable Chrome is listening for the picker to attach to."""
+    import urllib.request
+    from services.browser_config import DEFAULT_CDP_URL
+    try:
+        with urllib.request.urlopen(f"{DEFAULT_CDP_URL}/json/version", timeout=2) as resp:
+            info = json.loads(resp.read().decode("utf-8", "replace"))
+        return {"running": True, "cdp_url": DEFAULT_CDP_URL, "browser": info.get("Browser")}
+    except Exception:
+        return {"running": False, "cdp_url": DEFAULT_CDP_URL}
+
+
+@app.post("/api/attach/launch-chrome")
+async def launch_attachable_chrome(request: Dict[str, Any] = None):
+    """Open a Chrome the picker can attach to, on its own profile.
+
+    Uses a dedicated user-data-dir so it never fights with the Chrome the user is
+    already browsing in - no need to close anything.  Log in to the target site
+    once in this window and every later scrape reuses that session.
+    """
+    import subprocess
+    import urllib.request
+    from urllib.parse import urlparse as _urlparse
+    from services.browser_config import DEFAULT_CDP_URL
+
+    request = request or {}
+    port = _urlparse(DEFAULT_CDP_URL).port or 9222
+
+    # Already up? Then there is nothing to do.
+    try:
+        with urllib.request.urlopen(f"{DEFAULT_CDP_URL}/json/version", timeout=2):
+            return {"success": True, "already_running": True, "cdp_url": DEFAULT_CDP_URL}
+    except Exception:
+        pass
+
+    candidates = [
+        os.path.join(os.environ.get("PROGRAMFILES", r"C:\Program Files"), "Google", "Chrome", "Application", "chrome.exe"),
+        os.path.join(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"), "Google", "Chrome", "Application", "chrome.exe"),
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Google", "Chrome", "Application", "chrome.exe"),
+        "/usr/bin/google-chrome",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]
+    chrome = next((c for c in candidates if c and os.path.exists(c)), None)
+    if not chrome:
+        return {"success": False, "error": "Could not find Chrome. Set CHROME_PATH or start Chrome yourself with --remote-debugging-port."}
+
+    # Kept outside the repo by default: a live Chrome profile churns hundreds of
+    # cache files, which would show up as repo changes on every scrape.
+    default_profile = os.path.join(
+        os.environ.get("LOCALAPPDATA") or os.path.expanduser("~/.cache"),
+        "Scraper", "chrome-profile",
+    )
+    profile_dir = os.path.abspath(request.get("profile_dir") or os.environ.get("SCRAPER_CHROME_PROFILE", default_profile))
+    os.makedirs(profile_dir, exist_ok=True)
+    start_url = request.get("url") or "about:blank"
+
+    try:
+        subprocess.Popen(
+            [chrome, f"--remote-debugging-port={port}", f"--user-data-dir={profile_dir}",
+             "--no-first-run", "--no-default-browser-check", start_url],
+            close_fds=True,
+        )
+    except Exception as e:
+        return {"success": False, "error": f"Could not start Chrome: {e}"}
+
+    # Give it a moment to open the debugging port
+    for _ in range(20):
+        await asyncio.sleep(0.5)
+        try:
+            with urllib.request.urlopen(f"{DEFAULT_CDP_URL}/json/version", timeout=1):
+                return {"success": True, "already_running": False, "cdp_url": DEFAULT_CDP_URL, "profile_dir": profile_dir}
+        except Exception:
+            continue
+
+    return {"success": False, "error": f"Chrome started but nothing is listening on port {port} yet. Try again in a moment."}
+
 
 # ============ Session Management ============
 
@@ -574,28 +661,8 @@ async def analyze_url(request: URLAnalysisRequest, req: Request):
             # No session — standard path (httpx then headless browser fallback)
             analysis = await detector.analyze_url(url_str, storage_state=resolved_state)
 
-        # Use WebsiteClassifier for framework detection
-        raw_html = analysis["analysis"]["raw"].get("html_full", "")
-        rendered_html = analysis["analysis"]["rendered"].get("html_full", "")
-        
-        try:
-            headers = analysis["analysis"]["raw"].get("headers", {})
-            classif_result = await classifier.classify(
-                url=url_str,
-                raw_html=raw_html,
-                rendered_html=rendered_html,
-                headers=headers
-            )
-            analysis["framework"] = classif_result.framework
-            analysis["framework_confidence"] = classif_result.framework_confidence
-            
-            if classif_result.rendering_confidence > 0.8:
-                analysis["rendering_type"] = classif_result.rendering_type.value
-                analysis["confidence"] = classif_result.rendering_confidence
-        except Exception as e:
-            print(f"[WARN] AI Framework detection failed: {e}")
-            analysis["framework"] = "None detected"
-        
+        # rendering_type / confidence come from RenderingDetector (raw vs rendered
+        # DOM comparison). Nothing overwrites them here.
         # Enhanced detection with Universal Content Loader
         print("  🔍 Scanning content loading patterns...")
         all_features = await lazy_load_handler.detect_all(url_str, storage_state=resolved_state)
@@ -700,11 +767,14 @@ async def load_page_for_selection(request: Dict[str, Any], req: Request):
         
         use_playwright = request.get("use_playwright", False)
         force_wait = request.get("force_wait", False)
+        # Load inside the user's own Chrome (started with --remote-debugging-port)
+        # so sites that only serve data to a trusted session behave normally.
+        use_user_chrome = request.get("use_user_chrome", False)   # snapshot mode stays opt-in
         storage_state = _resolve_storage_state(url, request.get("storage_state"))
-        print(f"📄 Loading page for selection: {url} (Playwright: {use_playwright}, Force Wait: {force_wait}, Auth: {bool(storage_state)})")
+        print(f"📄 Loading page for selection: {url} (Playwright: {use_playwright}, Force Wait: {force_wait}, Auth: {bool(storage_state)}, Attached Chrome: {use_user_chrome})")
         
         # Use multi_picker to load page with progress
-        result = await multi_picker.load_page_with_progress(url, use_playwright=use_playwright, force_wait=force_wait, storage_state=storage_state)
+        result = await multi_picker.load_page_with_progress(url, use_playwright=use_playwright, force_wait=force_wait, storage_state=storage_state, use_user_chrome=use_user_chrome)
         
         # Prepare HTML through service
         # Also expose detected containers so frontend can show item count badge
@@ -723,6 +793,11 @@ async def load_page_for_selection(request: Dict[str, Any], req: Request):
             "ready_state": result["ready_state"],
             "detected_features": result.get("features", {}),
             "detected_containers": containers_info,
+            # Set when the site answered with an empty/stub document (anti-bot
+            # blocking or in-app-navigation-only pages).  The frontend shows the
+            # reason instead of silently rendering a blank iframe.
+            "blocked": result.get("blocked", False),
+            "warning": result.get("blocked_reason"),
         }
         
     except Exception as e:
@@ -896,6 +971,10 @@ async def preview_multi_element(request_data: Dict[str, Any] = Body(...), req: R
                 # Field ownership model: tells preview engine HOW to extract this field
                 "container_scope": f.get('container_scope', 'item' if depth == 0 else 'detail'),
                 "extraction_mode": f.get('extraction_mode', 'list' if depth == 0 else 'detail'),
+                # Where the clicked element sat among its selector's matches, so
+                # extraction returns the value that was previewed.
+                "match_index": f.get('match_index'),
+                "match_count": f.get('match_count'),
             }
             fields_by_depth[depth].append(field_data)
         
@@ -909,11 +988,14 @@ async def preview_multi_element(request_data: Dict[str, Any] = Body(...), req: R
             print(f"   Depth {d}: {[f['name'] for f in fields]}")
         
         # Import stealth browser config
-        from services.browser_config import create_stealth_browser
+        from services.browser_config import open_scraping_session
         
-        # Use stealth browser to avoid anti-bot detection
+        # Prefer the scraping Chrome's own profile: anti-bot sites (JustDial's
+        # Akamai) answer a freshly launched browser with an empty stub document,
+        # so a preview run there returns a table of blanks.
         async with async_playwright() as p:
-            browser = await create_stealth_browser(p, headless=True)
+            session = await open_scraping_session(p, storage_state=storage_state)
+            browser = session.browser
             
             try:
                 # ALWAYS use MultiDepthPreviewService — it handles lazy-loading, hydration,
@@ -982,12 +1064,16 @@ async def preview_multi_element(request_data: Dict[str, Any] = Body(...), req: R
                             main_pattern=_main_pattern or None,
                             detail_url=_detail_url or None,
                             storage_state=storage_state,
+                            session=session,
                         ),
                         timeout=180   # 180s timeout for multi-depth preview (parallel mode is MUCH faster)
                     )
                     
                     items = preview_result.get("items", [])
+                    preview_error = preview_result.get("error")
                     print(f"✅ Multi-depth preview completed: {len(items)} items with merged data")
+                    if preview_error:
+                        print(f"⚠️  Preview could not read the page: {preview_error}")
                     
                     # CRITICAL FIX: Preserve user's ORIGINAL field order
                     # BUG FIX: 'fields' was a stale loop variable from fields_by_depth iteration
@@ -1032,44 +1118,42 @@ async def preview_multi_element(request_data: Dict[str, Any] = Body(...), req: R
                         "isGrouped": True,
                         "preview_mode": "multi_depth",
                         "depths_scraped": preview_result.get("depths_scraped", []),
-                        "sample_urls": preview_result.get("sample_urls", {})
+                        "sample_urls": preview_result.get("sample_urls", {}),
+                        # Set when the page itself never rendered (anti-bot stub,
+                        # login wall).  Blank cells then mean "blocked", not "bad
+                        # selector", and the UI should say which.
+                        "notice": preview_error,
                     }
                 else:
                     # Single depth preview (original behavior)
-                    from services.browser_config import create_stealth_context
-                    
-                    context = await create_stealth_context(browser, cookies=cookies)
-                    page = await context.new_page()
-                    
-                    try:
-                        # Use universal preview
-                        all_fields = []
-                        for depth_fields in fields_by_depth.values():
-                            all_fields.extend(depth_fields)
-                        
-                        preview_result = await UniversalPreviewService.preview_with_smart_selectors(
-                            page,
-                            url_str,
-                            all_fields,
-                            max_items=10
-                        )
-                        
-                        print(f"✅ Preview completed: {len(preview_result.get('data', []))} items extracted")
-                        
-                        return {
-                            "success": preview_result.get("success", True),
-                            "url": url_str,
-                            "rows": preview_result.get("data", []),
-                            "total_items": preview_result.get("total_items", 0),
-                            "is_list": preview_result.get("is_list", False),
-                            "data_types": {},
-                            "isGrouped": True,
-                            "preview_mode": "universal"
-                        }
-                    finally:
-                        await context.close()
+                    page = await session.new_page()
+
+                    # Use universal preview
+                    all_fields = []
+                    for depth_fields in fields_by_depth.values():
+                        all_fields.extend(depth_fields)
+
+                    preview_result = await UniversalPreviewService.preview_with_smart_selectors(
+                        page,
+                        url_str,
+                        all_fields,
+                        max_items=10
+                    )
+
+                    print(f"✅ Preview completed: {len(preview_result.get('data', []))} items extracted")
+
+                    return {
+                        "success": preview_result.get("success", True),
+                        "url": url_str,
+                        "rows": preview_result.get("data", []),
+                        "total_items": preview_result.get("total_items", 0),
+                        "is_list": preview_result.get("is_list", False),
+                        "data_types": {},
+                        "isGrouped": True,
+                        "preview_mode": "universal"
+                    }
             finally:
-                await browser.close()
+                await session.close()
             
     except asyncio.TimeoutError:
         print(f"[TIMEOUT] Preview timed out after 180s")

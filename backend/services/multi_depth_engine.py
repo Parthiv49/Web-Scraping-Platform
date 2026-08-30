@@ -410,9 +410,12 @@ class MultiDepthScrapeEngine:
                     logger.info(f"\n📄 List page {page_num}: {current_url[:80]}")
 
                     # ── Load list page ───────────────────────────────────────
-                    list_ctx = await create_stealth_context(browser, storage_state=storage_state)
+                    list_ctx = await bm.get_context(proxy_enabled=False, storage_state=storage_state)
                     list_page = await list_ctx.new_page()
-                    await apply_page_stealth(list_page)
+                    if not bm.is_borrowed(list_ctx):
+                        # The user's own Chrome already looks human; patching it
+                        # would make it look less like the browser the site trusts.
+                        await apply_page_stealth(list_page)
 
                     items_on_page: List[Dict] = []
                     try:
@@ -475,7 +478,12 @@ class MultiDepthScrapeEngine:
                             )
 
                     finally:
-                        await list_ctx.close()
+                        try:
+                            if not list_page.is_closed():
+                                await list_page.close()
+                        except Exception:
+                            pass
+                        await bm.release_context(list_ctx)
 
                     # ── Stop conditions ──────────────────────────────────────
                     if not items_on_page:
@@ -512,7 +520,6 @@ class MultiDepthScrapeEngine:
                         seen_urls.add(u)
 
                     field_order = [f.get("name", "") for f in (depth_0_fields + depth_1_fields)]
-                    new_clean = []
 
                     if depth_1_fields:
                         # ── Background Detail Extraction (Super Fast mode) ──
@@ -529,27 +536,9 @@ class MultiDepthScrapeEngine:
                             storage_state=storage_state,
                         ))
                         active_tasks.append(task)
-                        # Reconcile later (skipped here as handled in task)
+                        # Results are reconciled inside the task: it appends to
+                        # all_results as each detail page finishes, so nothing to do here.
 
-                            source_url = item.get("_detail_url") or item.get("_item_url") or ""
-                            if source_url: clean["Source URL"] = source_url
-                            
-                            normalize_record_fields(clean, field_order)
-                            clean = order_fields_in_result(clean, field_order)
-                            h = _item_hash(clean)
-
-                            # ── QUALITY FILTER ──
-                            # If we have depth-1 fields, ensure at least one is populated beyond junk/placeholders.
-                            if depth_1_fields:
-                                detail_values = [clean.get(f["name"]) for f in depth_1_fields]
-                                has_real_detail = any(v and str(v).strip() not in ("", "—", "None", "null") for v in detail_values)
-                                if not has_real_detail:
-                                    continue
-
-                            if h and h not in seen_hashes:
-                                seen_hashes.add(h)
-                                all_results.append(clean)
-                                new_clean.append(clean)
                     else:
                         # Depth-0 only mode: emit results immediately
                         new_results = []
@@ -944,7 +933,13 @@ class MultiDepthScrapeEngine:
         # Context Pooling: rotate contexts for parallel mode (concurrency > 1) to avoid detection
         # Standard mode stays at 1 context for maximum stability.
         num_contexts = 3 if self.concurrency > 1 else 1
-        contexts = [await create_stealth_context(browser, storage_state=storage_state) for _ in range(num_contexts)]
+        bm = await get_browser_manager()
+        contexts = []
+        for _ in range(num_contexts):
+            ctx = await bm.get_context(proxy_enabled=False, storage_state=storage_state)
+            if ctx in contexts:
+                break  # borrowed profile: one shared context is all there is
+            contexts.append(ctx)
         
         live_emit_lock = asyncio.Lock()
         live_seen_hashes: Set[str] = set()
@@ -966,8 +961,10 @@ class MultiDepthScrapeEngine:
                     detail_page = None
                     try:
                         # Select context from pool to rotate fingerprints
-                        detail_page = await contexts[idx % len(contexts)].new_page()
-                        await apply_page_stealth(detail_page)
+                        detail_ctx = contexts[idx % len(contexts)]
+                        detail_page = await detail_ctx.new_page()
+                        if not bm.is_borrowed(detail_ctx):
+                            await apply_page_stealth(detail_page)
 
                         nm = NavigationManager(href)
                         success = await nm.navigate(detail_page, href, is_first_page=True)
@@ -1317,10 +1314,7 @@ class MultiDepthScrapeEngine:
                 await asyncio.gather(*tasks, return_exceptions=True)
         finally:
             for ctx in contexts:
-                try:
-                    await ctx.close()
-                except Exception:
-                    pass
+                await bm.release_context(ctx)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

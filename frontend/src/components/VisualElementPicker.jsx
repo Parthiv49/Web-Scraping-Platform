@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./VisualElementPicker.css";
 import navigationRecorder from "../services/navigationRecorder";
+import LiveBrowser from "./LiveBrowser";
 
 const API_BASE = process.env.REACT_APP_API_BASE || "http://localhost:8001/api";
 
@@ -11,7 +12,16 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
   const [loading, setLoading] = useState(false);
   const [selectedElements, setSelectedElements] = useState(existingElements);
   const [usePlaywright, setUsePlaywright] = useState(false);
+  // Load pages inside the user's own Chrome (started with
+  // --remote-debugging-port=9222) so sites that only serve data to a
+  // trusted, logged-in session render the same page they see.
+  const [useUserChrome, setUseUserChrome] = useState(false);
+  // Live mode streams a real browser page and forwards input to it, so the
+  // site behaves normally (search, links, logins, SPA routing). The old
+  // snapshot iframe stays available for sites where streaming is overkill.
+  const [liveMode, setLiveMode] = useState(true);
   const [error, setError] = useState(null);
+  const [warning, setWarning] = useState(null);
   const [hoveredElementInfo, setHoveredElementInfo] = useState(null);
   const [selectionEnabled, setSelectionEnabled] = useState(false);
   const [pickerReady, setPickerReady] = useState(false);
@@ -50,14 +60,16 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
     return () => window.removeEventListener("blur", forceFocus);
   }, []);
 
-  // Load page when URL or toggle changes
+  // Load page when URL or toggle changes (snapshot mode only - in live mode the
+  // page is loaded by the streaming session instead)
   useEffect(() => {
-    if (!url) return;
+    if (!url || liveMode) return;
 
     const controller = new AbortController();
     const timer = setTimeout(() => {
       setLoading(true);
       setError(null);
+      setWarning(null);
       setPageHtml(null);
       setPickerReady(false);
 
@@ -67,6 +79,7 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
         body: JSON.stringify({
           url,
           use_playwright: usePlaywright,
+          use_user_chrome: useUserChrome,
           force_wait: false, // FAST MODE: Default to false for browser-like speed
           storage_state: storageState
         }),
@@ -78,6 +91,10 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
         })
         .then((data) => {
           setPageHtml(data.html);
+          // The site may answer a direct request with an empty document
+          // (anti-bot blocking). Surface the backend's explanation instead of
+          // leaving the user staring at a blank iframe.
+          setWarning(data.warning || null);
           // Capture detected item count from backend container detection
           if (data.detected_containers && data.detected_containers.length > 0) {
             setDetectedItemCount(data.detected_containers[0].count || 0);
@@ -104,7 +121,7 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
       controller.abort();
       clearTimeout(timer);
     };
-  }, [url, usePlaywright]);
+  }, [url, usePlaywright, useUserChrome, liveMode]);
 
   useEffect(() => {
     const handler = (event) => {
@@ -126,7 +143,7 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
           event.data.url,
           false,
           event.data.clickedSelector || null,
-          null,
+          event.data.elementText || null,
           event.data.containerSelector || null
         );
       }
@@ -391,6 +408,48 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
     return getXPath(element) || `//${element.tagName.toLowerCase()}[1]`;
   }
 
+  // A pick coming from the live browser carries the same element shape the
+  // iframe picker produced, so the tag modal and everything downstream is reused.
+  const handleLivePick = (element, pageUrl) => {
+    if (pageUrl && pageUrl !== (history[historyIndex] || url)) {
+      registerLiveUrl(pageUrl);
+    }
+    processSelectionFromData(element);
+  };
+
+  // Navigation inside the live page: keep history/depth in step so multi-depth
+  // scraping still knows which fields came from a detail page.
+  // Sites routinely normalise a URL on load (adding a trailing slash, dropping a
+  // default query), which must not look like the user navigated a level deeper.
+  const sameLocation = (a, b) => {
+    if (!a || !b) return a === b;
+    const strip = (u) => u.replace(/#.*$/, "").replace(/\/+$/, "").toLowerCase();
+    return strip(a) === strip(b);
+  };
+
+  const registerLiveUrl = (newUrl) => {
+    setHistory((prev) => {
+      const current = prev[prev.length - 1];
+      if (sameLocation(current, newUrl)) return prev;
+      const next = [...prev, newUrl];
+      setHistoryIndex(next.length - 1);
+      setCurrentDepth(next.length - 1);
+      if (isRecordingNavigation) {
+        navigationRecorder.recordUrlChange(current, newUrl, 'navigation');
+      }
+      return next;
+    });
+  };
+
+  const handleLiveStatus = ({ loading: isLoading, attachFailed, error: liveError, notice }) => {
+    setLoading(!!isLoading);
+    if (liveError) setError(liveError);
+    if (notice) setWarning(notice);
+    if (attachFailed) {
+      setWarning("Chrome could not be started, so the built-in browser is being used. Sites that only serve data to a real browser may come up empty.");
+    }
+  };
+
   // Internal navigation handler
   const handleInternalNavigation = (newUrl, isBack = false, clickSelector = null, elementText = null, containerSelector = null) => {
     if (!newUrl || newUrl.startsWith('javascript:') || newUrl.startsWith('#')) {
@@ -419,6 +478,7 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
 
     setLoading(true);
     setError(null);
+    setWarning(null);
     setPageHtml(null); // Clear html to force re-render/loader visibility
 
     fetch(`${API_BASE}/load-page-for-selection`, {
@@ -427,7 +487,11 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
       body: JSON.stringify({
         url: newUrl,
         use_playwright: usePlaywright,
-        cookies: cookies
+        use_user_chrome: useUserChrome,
+        // Reuse the same saved session as the initial load. This used to pass an
+        // undefined `cookies` variable, which threw a ReferenceError before the
+        // request was sent and left the picker stuck on a blank iframe.
+        storage_state: storageState
       })
     })
       .then((res) => {
@@ -436,6 +500,7 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
       })
       .then((data) => {
         setPageHtml(data.html);
+        setWarning(data.warning || null);
         const resolvedUrl = data.final_url || newUrl;
         if (!isBack) {
           const newHistory = history.slice(0, historyIndex + 1);
@@ -590,6 +655,10 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
       selection_url: selectionUrl,
       elementInfo: pendingElement,
       extraction_type: extractionType,
+      // Position of the clicked element among its selector's matches, so the
+      // backend extracts the value the user saw previewed rather than match 0.
+      match_index: pendingElement.match_index,
+      match_count: pendingElement.match_count,
       index: selectedElements.length
     };
 
@@ -686,19 +755,41 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
         </div>
 
         <div className="toolbar-section">
-          <label className="toggle">
+          <label className="toggle" title="Streams a real browser page and forwards your clicks and typing to it, so the site works normally">
             <input
               type="checkbox"
-              checked={usePlaywright}
-              onChange={(e) => setUsePlaywright(e.target.checked)}
+              checked={liveMode}
+              onChange={(e) => setLiveMode(e.target.checked)}
             />
-            <span>Use Playwright (for JS-heavy sites)</span>
+            <span>Live browser (full site functionality)</span>
           </label>
+
+          {!liveMode && (
+            <label className="toggle">
+              <input
+                type="checkbox"
+                checked={usePlaywright}
+                onChange={(e) => setUsePlaywright(e.target.checked)}
+              />
+              <span>Use Playwright (for JS-heavy sites)</span>
+            </label>
+          )}
+
+          {!liveMode && (
+            <label className="toggle" title="Loads pages inside a real Chrome profile the backend manages, which sites serve normally">
+              <input
+                type="checkbox"
+                checked={useUserChrome}
+                onChange={(e) => setUseUserChrome(e.target.checked)}
+              />
+              <span>Use real Chrome</span>
+            </label>
+          )}
 
           <button
             className={`toggle-btn ${selectionEnabled ? 'active' : ''}`}
             onClick={toggleSelection}
-            disabled={!pageHtml}
+            disabled={!liveMode && !pageHtml}
           >
             👆 {selectionEnabled ? 'Disable' : 'Enable'} Selection
           </button>
@@ -752,9 +843,10 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
                   <div className="tag-badges">
                     <span className="attribute-badge">{elem.attribute}</span>
                     <span className="value-preview-badge">
-                      {elem.attribute === 'text'
-                        ? (elem.elementInfo?.preview?.sample_data?.[0] || elem.elementInfo?.text_preview || "...")
-                        : (elem.elementInfo?.preview?.sample_data?.[0] || "Waiting/Not found")}
+                      {elem.elementInfo?.values?.[elem.attribute]
+                        || (elem.attribute === 'text' ? elem.elementInfo?.text_preview : null)
+                        || elem.elementInfo?.preview?.sample_data?.[0]
+                        || "Waiting/Not found"}
                     </span>
                   </div>
                 </div>
@@ -769,9 +861,24 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
 
       {loading && <div className="status">⏳ Loading page…</div>}
       {error && <div className="error">❌ {error}</div>}
+      {warning && !loading && <div className="warning">⚠️ {warning}</div>}
 
-      {/* Page Preview */}
-      {pageHtml && (
+      {/* Live browser: a real page, streamed, with input forwarded to it */}
+      {liveMode && (
+        <LiveBrowser
+          url={url}
+          useUserChrome={true}
+          storageState={storageState}
+          selectionEnabled={selectionEnabled}
+          depth={currentDepth}
+          onElementPicked={handleLivePick}
+          onUrlChange={registerLiveUrl}
+          onStatus={handleLiveStatus}
+        />
+      )}
+
+      {/* Page Preview (snapshot mode) */}
+      {!liveMode && pageHtml && (
         <div className="iframe-wrapper">
           <div className="iframe-header">
             <div className="header-left">
@@ -866,6 +973,10 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
                       console.warn("⚠️ Page appears to be blank (text length: " + textLength + ")");
                       if (!usePlaywright) {
                         setError("Page appears blank. Try enabling 'Playwright mode' in the toolbar above.");
+                      } else if (!warning) {
+                        // Playwright mode is already on, so the site itself served
+                        // nothing. Say so rather than showing an empty white frame.
+                        setError("This page rendered blank — the site returned no content for this URL. Open the site's home page and browse to the listing instead.");
                       }
                     }
                   } catch (e) {
@@ -950,6 +1061,12 @@ export default function VisualElementPicker({ url, onElementsSelected, onBack, e
                     <span className="loading-dots">Extracting real-time preview...</span>
                   ) : (
                     (() => {
+                      // What the user actually clicked. Anything derived from the
+                      // selector can land on a different row, which is exactly the
+                      // mismatch that made this modal untrustworthy.
+                      const own = pendingElement.values?.[tagAttribute];
+                      if (own) return own;
+
                       // Show preview for coordinates_url and clipboard attributes
                       if (tagAttribute === 'coordinates_url') {
                         const val = pendingElement.preview?.sample_data?.[0];
@@ -1186,15 +1303,38 @@ const elementPickerScript = `
       }
     });
 
-    let textPreview = element.textContent?.trim().substring(0, 100) || '';
+    const ownText = (element.textContent || '').replace(/\\s+/g, ' ').trim();
+    let textPreview = ownText.substring(0, 100);
     let selector = generateSelector(element);
-    
+
+    // What this element itself holds, so the preview can show the value the user
+    // clicked rather than the first match of a selector that spans every row.
+    const values = {
+      text: ownText,
+      href: element.getAttribute('href') || '',
+      src: element.getAttribute('src') || element.getAttribute('data-src') || '',
+      value: element.value != null ? String(element.value) : '',
+      html: (element.innerHTML || '').trim().substring(0, 300)
+    };
+    let matchCount = 0, matchIndex = -1;
+    try {
+      const snap = document.evaluate(selector, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+      matchCount = snap.snapshotLength;
+      for (let i = 0; i < snap.snapshotLength; i++) {
+        if (snap.snapshotItem(i) === element) { matchIndex = i; break; }
+      }
+    } catch (e) { /* selector not evaluable here */ }
+
     return {
       tag: element.tagName.toLowerCase(),
       id: element.id || '',
       classes: classes,
       data_attributes: dataAttrs,
       text_preview: textPreview,
+      href: element.getAttribute('href') || '',
+      values: values,
+      match_count: matchCount,
+      match_index: matchIndex,
       selector: selector,
       position: {
         top: rect.top,
@@ -1386,15 +1526,15 @@ const elementPickerScript = `
         if (curr.getAttribute('onclick')) {
           const js = curr.getAttribute('onclick');
           // Catch location=, location.href=, window.location= with various quote styles
-          let match = js.match(/(?:window\.|document\.)?location(?:\.href)?\s*=\s*(['"])(.*?)\\1/);
+          let match = js.match(/(?:window\\.|document\\.)?location(?:\\.href)?\\s*=\\s*(['"])(.*?)\\1/);
           if (match) return match[2];
           
           // Catch location.assign(), location.replace()
-          match = js.match(/(?:window\.|document\.)?location\.(?:assign|replace)\(\s*(['"])(.*?)\\1\s*\)/);
+          match = js.match(/(?:window\\.|document\\.)?location\\.(?:assign|replace)\\(\\s*(['"])(.*?)\\1\\s*\\)/);
           if (match) return match[2];
 
           // Catch window.open()
-          match = js.match(/window\.open\(\s*(['"])(.*?)\\1/);
+          match = js.match(/window\\.open\\(\\s*(['"])(.*?)\\1/);
           if (match) return match[2];
         }
 
@@ -1438,12 +1578,11 @@ const elementPickerScript = `
 
       console.log('🔗 Intercepting navigation attempt to:', absoluteUrl);
       
-      // Record navigation before sending message
-      const currentUrl = history[historyIndex] || url;
-      if (isRecordingNavigation && currentUrl !== absoluteUrl) {
-        navigationRecorder.recordClick(currentUrl, absoluteUrl, selector, elementText);
-      }
-      
+      // NOTE: this code runs inside the iframe, so it has no access to React
+      // state or navigationRecorder. It used to call them here, which threw
+      // "historyIndex is not defined" and killed the handler before the
+      // postMessage below ever ran. The parent records the click when it
+      // receives the NAVIGATION message.
       // Record the clicked element's container so backend gets ground-truth container info
       // (avoids guessing from 800+ elements on the page)
       const getContainerSel = (el) => {
@@ -1465,7 +1604,8 @@ const elementPickerScript = `
         type: 'NAVIGATION',
         url: absoluteUrl,
         clickedSelector: selector,
-        containerSelector: containerSel
+        containerSelector: containerSel,
+        elementText: elementText
       }, '*');
       return;
     }

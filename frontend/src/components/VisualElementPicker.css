@@ -344,7 +344,8 @@
 
 /* Status Messages */
 .status,
-.error {
+.error,
+.warning {
   padding: 16px 24px;
   text-align: center;
   font-size: 14px;
@@ -358,6 +359,14 @@
 .error {
   background: #fee2e2;
   color: #991b1b;
+}
+
+/* Non-fatal notice: the page loaded, but not the one that was asked for
+   (e.g. the site blocked a direct hit and we fell back to its home page). */
+.warning {
+  background: #fef3c7;
+  color: #92400e;
+  line-height: 1.5;
 }
 
 /* Iframe Wrapper */

@@ -461,7 +461,7 @@ class PaginationDetector:
         """
         try:
             current_url = page.url
-            links = await page.evaluate("""
+            links = await page.evaluate(r"""
                 () => {
                     return Array.from(document.querySelectorAll('a[href]'))
                         .map(a => a.href)

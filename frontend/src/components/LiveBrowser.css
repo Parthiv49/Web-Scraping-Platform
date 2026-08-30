@@ -1,0 +1,148 @@
+.live-browser {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #0f172a;
+}
+
+.live-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+.live-toolbar button {
+  background: #334155;
+  color: #e2e8f0;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.live-toolbar button:hover {
+  background: #475569;
+}
+
+.live-address {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.live-address input {
+  flex: 1;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.live-status {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.live-status.on { background: #065f46; color: #d1fae5; }
+.live-status.off { background: #78350f; color: #fef3c7; }
+
+.live-parent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.live-parent input[type="range"] { width: 90px; }
+
+.live-stage {
+  position: relative;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 420px;
+  background: #fff;
+  overflow: hidden;
+  outline: none;
+}
+
+.live-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.live-stage.selecting { cursor: crosshair; }
+
+.live-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Hover highlight drawn over the streamed frame */
+.live-highlight {
+  position: absolute;
+  border: 2px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.live-highlight-label {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 12px;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.live-url {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #cbd5e1;
+}
+
+/* Shows when browsing has moved onto a detail page, so it is obvious that the
+   next pick will be recorded at depth 1 rather than on the listing. */
+.live-depth {
+  background: #065f46;
+  color: #d1fae5;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}

@@ -927,7 +927,17 @@ class ParallelScraperEngine:
                     val = vals
                 else:
                     if els:
-                        val = await self._get_element_value(els[0], attribute, page=page, field_name=name)
+                        # Use the element the user actually clicked. Class-based
+                        # selectors often match several unrelated elements on a
+                        # detail page, and match zero is frequently not theirs.
+                        pick = fld.get("match_index")
+                        idx = (
+                            pick
+                            if isinstance(pick, int) and 0 < pick < len(els)
+                            and fld.get("container_scope") != "item"
+                            else 0
+                        )
+                        val = await self._get_element_value(els[idx], attribute, page=page, field_name=name)
                     
                     # Coordinates/WhatsApp fallback: page-wide scan doesn't need element
                     if not val and attribute in ("coordinates_url", "whatsapp_url", "phone_reveal"):

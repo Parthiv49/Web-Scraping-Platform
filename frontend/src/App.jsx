@@ -290,6 +290,8 @@ function App() {
             depth: elem.depth ?? (elem.selection_url === url ? 0 : 1),
             container_scope: elem.container_scope || (elem.depth === 0 ? 'item' : 'detail'),
             extraction_mode: elem.extraction_mode || (elem.depth === 0 ? 'list' : 'detail'),
+            match_index: elem.match_index,
+            match_count: elem.match_count,
           })),
           sample_size: 10,
           is_detail_mode: navContext?.isDetailNavigation || false,
@@ -331,7 +333,7 @@ function App() {
         throw new Error(data.error || 'Preview returned no data');
       }
 
-      setPreviewData({ isGrouped: true, rows });
+      setPreviewData({ isGrouped: true, rows, notice: data.notice || null });
 
       // Capture pagination & container info if returned by server
       if (data.pagination_info) {
@@ -378,6 +380,8 @@ function App() {
         depth: elem.depth ?? 0,
         container_scope: elem.container_scope || 'item',
         extraction_mode: elem.extraction_mode || 'list',
+        match_index: elem.match_index,
+        match_count: elem.match_count,
       }));
 
       console.log("🚀 Starting Standard Scrape:", {
@@ -445,7 +449,12 @@ function App() {
         selector_type: elem.selector_type || 'xpath',
         attribute: elem.attribute || 'text',
         selection_url: elem.selection_url,  // Include selection URL
-        is_list: elem.is_list || false
+        is_list: elem.is_list || false,
+        depth: elem.depth ?? 0,
+        container_scope: elem.container_scope || 'item',
+        extraction_mode: elem.extraction_mode || 'list',
+        match_index: elem.match_index,
+        match_count: elem.match_count,
       }));
 
       console.log("🚀 Starting FAST PARALLEL Scrape:", {
